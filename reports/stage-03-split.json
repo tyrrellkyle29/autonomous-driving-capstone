@@ -1,0 +1,79 @@
+{
+  "seed": 42,
+  "target_fractions": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "total_images": 5590,
+  "total_annotations": 17862,
+  "groups": 1545,
+  "largest_group": 306,
+  "link_counts": {
+    "stage2_dhash": 25980,
+    "phash": 26341,
+    "scene_similarity": 5462
+  },
+  "checks": {
+    "cross_split_groups": 0,
+    "cross_split_decoded_pixel_hashes": 0,
+    "cross_split_original_file_hashes": 0,
+    "cross_split_similarity_links": 0
+  },
+  "splits": {
+    "train": {
+      "image_ids": 3909,
+      "annotations": 12459,
+      "groups": 1082,
+      "class_counts": {
+        "articulated_truck": 321,
+        "bicycle": 90,
+        "bus": 392,
+        "car": 8373,
+        "motorcycle": 64,
+        "motorized_vehicle": 901,
+        "non-motorized_vehicle": 73,
+        "pedestrian": 236,
+        "pickup_truck": 1473,
+        "single_unit_truck": 212,
+        "work_van": 324
+      }
+    },
+    "validation": {
+      "image_ids": 840,
+      "annotations": 2715,
+      "groups": 231,
+      "class_counts": {
+        "articulated_truck": 69,
+        "bicycle": 19,
+        "bus": 85,
+        "car": 1834,
+        "motorcycle": 17,
+        "motorized_vehicle": 194,
+        "non-motorized_vehicle": 16,
+        "pedestrian": 51,
+        "pickup_truck": 316,
+        "single_unit_truck": 45,
+        "work_van": 69
+      }
+    },
+    "test": {
+      "image_ids": 841,
+      "annotations": 2688,
+      "groups": 232,
+      "class_counts": {
+        "articulated_truck": 69,
+        "bicycle": 21,
+        "bus": 84,
+        "car": 1810,
+        "motorcycle": 14,
+        "motorized_vehicle": 193,
+        "non-motorized_vehicle": 16,
+        "pedestrian": 51,
+        "pickup_truck": 316,
+        "single_unit_truck": 45,
+        "work_van": 69
+      }
+    }
+  }
+}

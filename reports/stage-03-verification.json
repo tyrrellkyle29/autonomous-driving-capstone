@@ -1,0 +1,22 @@
+{
+  "verified_image_ids": 5590,
+  "verified_annotation_rows": 17862,
+  "quarantined_ids_excluded": 36,
+  "classes_in_every_split": 11,
+  "split_manifest_sha256": "a28ba7d129623dd14b72fbd5fb72c963a1209cbe1c6bdc14ed6ddf3f05f48753",
+  "split_file_fingerprints": {
+    "train": {
+      "images_sha256": "742cfc31d53d7d5672b91c34c062919e01078a4c82e554486da81b7980e86d0a",
+      "annotations_sha256": "f713ffe851de72d211b9036dc72c49d1094df83b1a926611508b0659bb2192af"
+    },
+    "validation": {
+      "images_sha256": "2594727bfe5d3b1a902ccc9dd9be4b743a8c5fb3088debb54126db1fe8d4a1d8",
+      "annotations_sha256": "ef8d0362e4933101ec5a59227f930c5402fa8957a538c6bdd7467d456e798d10"
+    },
+    "test": {
+      "images_sha256": "0be0eeae4d4efa860375bf3d270ce815c19312b623d8ec8ebf232055facd8db1",
+      "annotations_sha256": "97d641645ce0c6199eba93804ea0565f32fd5b7f644468e31c5765e91c7e0052"
+    }
+  },
+  "checks": "passed"
+}

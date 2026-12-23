@@ -8,7 +8,7 @@ This project develops a vehicle object detector and separately analyzes the prov
 | --- | --- | --- |
 | 1 | Reproducible setup and raw data audit | Audit completed; dataset mismatches require resolution |
 | 2 | Image-label reconciliation, duplicate grouping, label visualization | Verified; exact conflicts quarantined, date-derived analysis years added |
-| 3 | Reproducible group-aware train/validation/test split | Pending |
+| 3 | Reproducible group-aware train/validation/test split | Verified and frozen |
 | 4 | Baseline object detector | Pending |
 | 5 | Model tuning and validation | Pending |
 | 6 | Held-out evaluation and inference examples | Pending |
@@ -59,5 +59,14 @@ python src/resolve_conflicts.py --stage2 data/stage-02 --output data/cleaned --i
 ```
 
 The command writes the training-candidate image and annotation manifests, a quarantine manifest, review images, and 294 Tesla case rows with ISO dates and a date-derived analysis year. See [cleaning decisions](reports/stage-02-cleaning-decisions.md). Raw year, date, annotation, and missing-value information remains available for audit.
+
+## Stage 3 leakage-controlled split
+
+```shell
+python src/split_datasets.py --cleaned data/cleaned --stage2 data/stage-02 --images "/path/to/Capstone 1/Part 1/Images.zip" --output data/stage-03 --report reports/stage-03-split.json --seed 42
+python src/verify_split.py --cleaned data/cleaned --splits data/stage-03 --report reports/stage-03-verification.json
+```
+
+The split uses 70% training, 15% validation and 15% test targets with connected similarity groups kept intact. The independent verifier checks all row memberships, annotations, duplicate groups, file hashes, decoded pixel hashes and recorded similarity links. See [Stage 3 verification](reports/stage-03-verification.md). Use the recorded checksums to verify the frozen files before model training and final evaluation.
 
 Raw course data, generated model weights, and local IDE settings are excluded from version control. The repository captures code, reproducibility requirements, aggregate evidence, and completed stage reports for the final portfolio.
