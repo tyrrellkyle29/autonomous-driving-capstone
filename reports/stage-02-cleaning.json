@@ -1,0 +1,1361 @@
+{
+  "images": {
+    "pairs_reviewed": 18,
+    "quarantined_image_ids": 36,
+    "quarantined_annotations": 105,
+    "retained_image_ids": 5590,
+    "retained_annotations": 17862,
+    "retained_class_counts": {
+      "pickup_truck": 2105,
+      "car": 12017,
+      "articulated_truck": 459,
+      "bus": 561,
+      "motorized_vehicle": 1288,
+      "work_van": 462,
+      "single_unit_truck": 302,
+      "pedestrian": 338,
+      "bicycle": 130,
+      "non-motorized_vehicle": 105,
+      "motorcycle": 95
+    },
+    "comparisons": [
+      {
+        "image_id_a": "00000357",
+        "image_id_b": "00000482",
+        "annotations_a": 2,
+        "annotations_b": 2,
+        "classes_a": {
+          "car": 2
+        },
+        "classes_b": {
+          "car": 2
+        },
+        "spatial_matches": [
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              186,
+              49,
+              270,
+              130
+            ],
+            "box_b": [
+              187,
+              56,
+              272,
+              129
+            ],
+            "iou": 0.8718
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              208,
+              19,
+              262,
+              50
+            ],
+            "box_b": [
+              205,
+              15,
+              258,
+              45
+            ],
+            "iou": 0.6619
+          }
+        ],
+        "same_class_spatial_matches": 2,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00000316",
+        "image_id_b": "00000981",
+        "annotations_a": 3,
+        "annotations_b": 3,
+        "classes_a": {
+          "pickup_truck": 1,
+          "car": 1,
+          "non-motorized_vehicle": 1
+        },
+        "classes_b": {
+          "pickup_truck": 1,
+          "car": 1,
+          "non-motorized_vehicle": 1
+        },
+        "spatial_matches": [
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              214,
+              91,
+              328,
+              138
+            ],
+            "box_b": [
+              214,
+              91,
+              328,
+              136
+            ],
+            "iou": 0.9574
+          },
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              11,
+              54,
+              100,
+              98
+            ],
+            "box_b": [
+              10,
+              55,
+              101,
+              99
+            ],
+            "iou": 0.935
+          },
+          {
+            "label_a": "non-motorized_vehicle",
+            "label_b": "non-motorized_vehicle",
+            "box_a": [
+              105,
+              42,
+              224,
+              94
+            ],
+            "box_b": [
+              101,
+              43,
+              225,
+              91
+            ],
+            "iou": 0.8886
+          }
+        ],
+        "same_class_spatial_matches": 3,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00000287",
+        "image_id_b": "00001387",
+        "annotations_a": 3,
+        "annotations_b": 3,
+        "classes_a": {
+          "car": 2,
+          "pickup_truck": 1
+        },
+        "classes_b": {
+          "pickup_truck": 1,
+          "car": 2
+        },
+        "spatial_matches": [
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              488,
+              161,
+              715,
+              343
+            ],
+            "box_b": [
+              487,
+              160,
+              712,
+              344
+            ],
+            "iou": 0.9719
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              410,
+              46,
+              549,
+              118
+            ],
+            "box_b": [
+              407,
+              46,
+              550,
+              120
+            ],
+            "iou": 0.9458
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              56,
+              28,
+              117,
+              56
+            ],
+            "box_b": [
+              58,
+              28,
+              116,
+              57
+            ],
+            "iou": 0.9196
+          }
+        ],
+        "same_class_spatial_matches": 3,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00001618",
+        "image_id_b": "00001691",
+        "annotations_a": 1,
+        "annotations_b": 1,
+        "classes_a": {
+          "articulated_truck": 1
+        },
+        "classes_b": {
+          "articulated_truck": 1
+        },
+        "spatial_matches": [
+          {
+            "label_a": "articulated_truck",
+            "label_b": "articulated_truck",
+            "box_a": [
+              407,
+              32,
+              676,
+              245
+            ],
+            "box_b": [
+              408,
+              35,
+              676,
+              241
+            ],
+            "iou": 0.9635
+          }
+        ],
+        "same_class_spatial_matches": 1,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00001242",
+        "image_id_b": "00002216",
+        "annotations_a": 8,
+        "annotations_b": 7,
+        "classes_a": {
+          "car": 5,
+          "pickup_truck": 1,
+          "motorized_vehicle": 1,
+          "pedestrian": 1
+        },
+        "classes_b": {
+          "pickup_truck": 1,
+          "car": 5,
+          "pedestrian": 1
+        },
+        "spatial_matches": [
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              597,
+              295,
+              703,
+              476
+            ],
+            "box_b": [
+              593,
+              296,
+              706,
+              476
+            ],
+            "iou": 0.9332
+          },
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              353,
+              160,
+              446,
+              210
+            ],
+            "box_b": [
+              352,
+              161,
+              441,
+              209
+            ],
+            "iou": 0.8991
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              232,
+              254,
+              437,
+              413
+            ],
+            "box_b": [
+              230,
+              248,
+              435,
+              403
+            ],
+            "iou": 0.8864
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              607,
+              165,
+              652,
+              215
+            ],
+            "box_b": [
+              608,
+              169,
+              650,
+              215
+            ],
+            "iou": 0.8587
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              468,
+              127,
+              503,
+              147
+            ],
+            "box_b": [
+              464,
+              127,
+              500,
+              147
+            ],
+            "iou": 0.8205
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              612,
+              131,
+              641,
+              157
+            ],
+            "box_b": [
+              610,
+              133,
+              642,
+              160
+            ],
+            "iou": 0.7549
+          },
+          {
+            "label_a": "pedestrian",
+            "label_b": "pedestrian",
+            "box_a": [
+              573,
+              318,
+              629,
+              394
+            ],
+            "box_b": [
+              576,
+              330,
+              623,
+              388
+            ],
+            "iou": 0.6405
+          }
+        ],
+        "same_class_spatial_matches": 7,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [
+          {
+            "image_id": "00001242",
+            "label": "motorized_vehicle",
+            "xmin": "519",
+            "ymin": "71",
+            "xmax": "541",
+            "ymax": "93"
+          }
+        ],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00001950",
+        "image_id_b": "00003041",
+        "annotations_a": 1,
+        "annotations_b": 2,
+        "classes_a": {
+          "car": 1
+        },
+        "classes_b": {
+          "motorized_vehicle": 1,
+          "pickup_truck": 1
+        },
+        "spatial_matches": [
+          {
+            "label_a": "car",
+            "label_b": "pickup_truck",
+            "box_a": [
+              262,
+              180,
+              384,
+              273
+            ],
+            "box_b": [
+              259,
+              183,
+              389,
+              266
+            ],
+            "iou": 0.8431
+          }
+        ],
+        "same_class_spatial_matches": 0,
+        "different_class_spatial_matches": 1,
+        "unmatched_a": [],
+        "unmatched_b": [
+          {
+            "image_id": "00003041",
+            "label": "motorized_vehicle",
+            "xmin": "514",
+            "ymin": "93",
+            "xmax": "538",
+            "ymax": "105"
+          }
+        ],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00002397",
+        "image_id_b": "00003172",
+        "annotations_a": 1,
+        "annotations_b": 1,
+        "classes_a": {
+          "pickup_truck": 1
+        },
+        "classes_b": {
+          "pickup_truck": 1
+        },
+        "spatial_matches": [
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              233,
+              51,
+              325,
+              89
+            ],
+            "box_b": [
+              229,
+              51,
+              326,
+              96
+            ],
+            "iou": 0.8009
+          }
+        ],
+        "same_class_spatial_matches": 1,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00001131",
+        "image_id_b": "00003855",
+        "annotations_a": 4,
+        "annotations_b": 6,
+        "classes_a": {
+          "car": 4
+        },
+        "classes_b": {
+          "car": 4,
+          "motorized_vehicle": 2
+        },
+        "spatial_matches": [
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              3,
+              262,
+              46,
+              355
+            ],
+            "box_b": [
+              2,
+              262,
+              46,
+              350
+            ],
+            "iou": 0.9259
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              462,
+              87,
+              513,
+              131
+            ],
+            "box_b": [
+              462,
+              87,
+              514,
+              128
+            ],
+            "iou": 0.9151
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              172,
+              119,
+              278,
+              188
+            ],
+            "box_b": [
+              170,
+              116,
+              278,
+              191
+            ],
+            "iou": 0.903
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              383,
+              53,
+              425,
+              77
+            ],
+            "box_b": [
+              384,
+              47,
+              427,
+              77
+            ],
+            "iou": 0.7489
+          }
+        ],
+        "same_class_spatial_matches": 4,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [],
+        "unmatched_b": [
+          {
+            "image_id": "00003855",
+            "label": "motorized_vehicle",
+            "xmin": "501",
+            "ymin": "57",
+            "xmax": "532",
+            "ymax": "84"
+          },
+          {
+            "image_id": "00003855",
+            "label": "motorized_vehicle",
+            "xmin": "472",
+            "ymin": "44",
+            "xmax": "499",
+            "ymax": "67"
+          }
+        ],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00003071",
+        "image_id_b": "00003915",
+        "annotations_a": 2,
+        "annotations_b": 2,
+        "classes_a": {
+          "car": 1,
+          "pickup_truck": 1
+        },
+        "classes_b": {
+          "pickup_truck": 1,
+          "car": 1
+        },
+        "spatial_matches": [
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              523,
+              199,
+              712,
+              312
+            ],
+            "box_b": [
+              521,
+              200,
+              712,
+              313
+            ],
+            "iou": 0.9723
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              608,
+              85,
+              639,
+              110
+            ],
+            "box_b": [
+              605,
+              80,
+              639,
+              114
+            ],
+            "iou": 0.6704
+          }
+        ],
+        "same_class_spatial_matches": 2,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00003130",
+        "image_id_b": "00003935",
+        "annotations_a": 2,
+        "annotations_b": 1,
+        "classes_a": {
+          "car": 1,
+          "pickup_truck": 1
+        },
+        "classes_b": {
+          "pickup_truck": 1
+        },
+        "spatial_matches": [
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              144,
+              120,
+              240,
+              189
+            ],
+            "box_b": [
+              145,
+              121,
+              240,
+              193
+            ],
+            "iou": 0.9223
+          }
+        ],
+        "same_class_spatial_matches": 1,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [
+          {
+            "image_id": "00003130",
+            "label": "car",
+            "xmin": "274",
+            "ymin": "55",
+            "xmax": "288",
+            "ymax": "63"
+          }
+        ],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00003726",
+        "image_id_b": "00004173",
+        "annotations_a": 2,
+        "annotations_b": 2,
+        "classes_a": {
+          "car": 2
+        },
+        "classes_b": {
+          "car": 2
+        },
+        "spatial_matches": [
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              140,
+              129,
+              238,
+              179
+            ],
+            "box_b": [
+              140,
+              130,
+              239,
+              179
+            ],
+            "iou": 0.9703
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              234,
+              57,
+              274,
+              76
+            ],
+            "box_b": [
+              234,
+              58,
+              272,
+              75
+            ],
+            "iou": 0.85
+          }
+        ],
+        "same_class_spatial_matches": 2,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00002195",
+        "image_id_b": "00004312",
+        "annotations_a": 2,
+        "annotations_b": 1,
+        "classes_a": {
+          "car": 1,
+          "pickup_truck": 1
+        },
+        "classes_b": {
+          "pickup_truck": 1
+        },
+        "spatial_matches": [
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              384,
+              135,
+              451,
+              180
+            ],
+            "box_b": [
+              380,
+              134,
+              451,
+              181
+            ],
+            "iou": 0.9035
+          }
+        ],
+        "same_class_spatial_matches": 1,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [
+          {
+            "image_id": "00002195",
+            "label": "car",
+            "xmin": "408",
+            "ymin": "106",
+            "xmax": "448",
+            "ymax": "135"
+          }
+        ],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00002382",
+        "image_id_b": "00004407",
+        "annotations_a": 3,
+        "annotations_b": 3,
+        "classes_a": {
+          "pickup_truck": 2,
+          "car": 1
+        },
+        "classes_b": {
+          "car": 1,
+          "pickup_truck": 2
+        },
+        "spatial_matches": [
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              205,
+              62,
+              291,
+              102
+            ],
+            "box_b": [
+              203,
+              61,
+              292,
+              99
+            ],
+            "iou": 0.8742
+          },
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              213,
+              34,
+              256,
+              50
+            ],
+            "box_b": [
+              213,
+              35,
+              254,
+              51
+            ],
+            "iou": 0.8436
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              154,
+              26,
+              184,
+              37
+            ],
+            "box_b": [
+              155,
+              28,
+              182,
+              35
+            ],
+            "iou": 0.5727
+          }
+        ],
+        "same_class_spatial_matches": 3,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00003570",
+        "image_id_b": "00004681",
+        "annotations_a": 3,
+        "annotations_b": 3,
+        "classes_a": {
+          "pickup_truck": 2,
+          "motorized_vehicle": 1
+        },
+        "classes_b": {
+          "car": 1,
+          "pickup_truck": 2
+        },
+        "spatial_matches": [
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              120,
+              41,
+              237,
+              97
+            ],
+            "box_b": [
+              119,
+              39,
+              232,
+              96
+            ],
+            "iou": 0.9015
+          },
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              184,
+              11,
+              313,
+              75
+            ],
+            "box_b": [
+              185,
+              20,
+              313,
+              73
+            ],
+            "iou": 0.8217
+          },
+          {
+            "label_a": "motorized_vehicle",
+            "label_b": "car",
+            "box_a": [
+              2,
+              47,
+              34,
+              75
+            ],
+            "box_b": [
+              3,
+              49,
+              32,
+              72
+            ],
+            "iou": 0.7444
+          }
+        ],
+        "same_class_spatial_matches": 2,
+        "different_class_spatial_matches": 1,
+        "unmatched_a": [],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00002473",
+        "image_id_b": "00004898",
+        "annotations_a": 5,
+        "annotations_b": 4,
+        "classes_a": {
+          "pickup_truck": 2,
+          "car": 2,
+          "motorized_vehicle": 1
+        },
+        "classes_b": {
+          "pickup_truck": 2,
+          "car": 2
+        },
+        "spatial_matches": [
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              324,
+              118,
+              665,
+              338
+            ],
+            "box_b": [
+              329,
+              119,
+              662,
+              332
+            ],
+            "iou": 0.9455
+          },
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              128,
+              38,
+              238,
+              92
+            ],
+            "box_b": [
+              130,
+              39,
+              237,
+              93
+            ],
+            "iou": 0.9378
+          },
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              289,
+              23,
+              472,
+              102
+            ],
+            "box_b": [
+              290,
+              22,
+              466,
+              98
+            ],
+            "iou": 0.9021
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              20,
+              67,
+              80,
+              111
+            ],
+            "box_b": [
+              20,
+              69,
+              71,
+              110
+            ],
+            "iou": 0.792
+          }
+        ],
+        "same_class_spatial_matches": 4,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [
+          {
+            "image_id": "00002473",
+            "label": "motorized_vehicle",
+            "xmin": "2",
+            "ymin": "107",
+            "xmax": "20",
+            "ymax": "151"
+          }
+        ],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00000525",
+        "image_id_b": "00005064",
+        "annotations_a": 2,
+        "annotations_b": 2,
+        "classes_a": {
+          "car": 1,
+          "motorized_vehicle": 1
+        },
+        "classes_b": {
+          "non-motorized_vehicle": 1,
+          "pickup_truck": 1
+        },
+        "spatial_matches": [
+          {
+            "label_a": "car",
+            "label_b": "pickup_truck",
+            "box_a": [
+              550,
+              59,
+              631,
+              98
+            ],
+            "box_b": [
+              551,
+              60,
+              629,
+              99
+            ],
+            "iou": 0.9157
+          },
+          {
+            "label_a": "motorized_vehicle",
+            "label_b": "non-motorized_vehicle",
+            "box_a": [
+              672,
+              33,
+              717,
+              63
+            ],
+            "box_b": [
+              672,
+              35,
+              715,
+              63
+            ],
+            "iou": 0.8919
+          }
+        ],
+        "same_class_spatial_matches": 0,
+        "different_class_spatial_matches": 2,
+        "unmatched_a": [],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00002519",
+        "image_id_b": "00005147",
+        "annotations_a": 2,
+        "annotations_b": 2,
+        "classes_a": {
+          "pickup_truck": 1,
+          "car": 1
+        },
+        "classes_b": {
+          "single_unit_truck": 1,
+          "car": 1
+        },
+        "spatial_matches": [
+          {
+            "label_a": "pickup_truck",
+            "label_b": "single_unit_truck",
+            "box_a": [
+              239,
+              50,
+              337,
+              101
+            ],
+            "box_b": [
+              238,
+              48,
+              338,
+              102
+            ],
+            "iou": 0.9256
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              2,
+              66,
+              49,
+              96
+            ],
+            "box_b": [
+              0,
+              67,
+              48,
+              96
+            ],
+            "iou": 0.9087
+          }
+        ],
+        "same_class_spatial_matches": 1,
+        "different_class_spatial_matches": 1,
+        "unmatched_a": [],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      },
+      {
+        "image_id_a": "00002456",
+        "image_id_b": "00005342",
+        "annotations_a": 7,
+        "annotations_b": 7,
+        "classes_a": {
+          "car": 6,
+          "pickup_truck": 1
+        },
+        "classes_b": {
+          "car": 6,
+          "pickup_truck": 1
+        },
+        "spatial_matches": [
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              334,
+              171,
+              535,
+              258
+            ],
+            "box_b": [
+              331,
+              172,
+              534,
+              258
+            ],
+            "iou": 0.9693
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              141,
+              99,
+              261,
+              146
+            ],
+            "box_b": [
+              144,
+              100,
+              261,
+              146
+            ],
+            "iou": 0.9543
+          },
+          {
+            "label_a": "pickup_truck",
+            "label_b": "pickup_truck",
+            "box_a": [
+              1,
+              114,
+              93,
+              166
+            ],
+            "box_b": [
+              3,
+              112,
+              92,
+              165
+            ],
+            "iou": 0.9148
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              442,
+              279,
+              688,
+              399
+            ],
+            "box_b": [
+              440,
+              283,
+              696,
+              403
+            ],
+            "iou": 0.9001
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              145,
+              41,
+              194,
+              66
+            ],
+            "box_b": [
+              142,
+              42,
+              194,
+              70
+            ],
+            "iou": 0.7814
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              77,
+              47,
+              110,
+              70
+            ],
+            "box_b": [
+              74,
+              45,
+              114,
+              72
+            ],
+            "iou": 0.7028
+          },
+          {
+            "label_a": "car",
+            "label_b": "car",
+            "box_a": [
+              114,
+              45,
+              140,
+              64
+            ],
+            "box_b": [
+              103,
+              45,
+              142,
+              68
+            ],
+            "iou": 0.5507
+          }
+        ],
+        "same_class_spatial_matches": 7,
+        "different_class_spatial_matches": 0,
+        "unmatched_a": [],
+        "unmatched_b": [],
+        "decision": "quarantine_both_conflicting_ground_truth"
+      }
+    ]
+  },
+  "tesla": {
+    "cases_retained": 294,
+    "reported_deaths": 353,
+    "year_counts_from_date": {
+      "2023": 3,
+      "2022": 93,
+      "2021": 58,
+      "2020": 39,
+      "2019": 46,
+      "2018": 18,
+      "2017": 11,
+      "2016": 15,
+      "2015": 5,
+      "2014": 4,
+      "2013": 2
+    },
+    "date_year_decisions": [
+      {
+        "case_id": "294",
+        "source_row": 2,
+        "raw_year": "2022",
+        "raw_date": "1/17/2023",
+        "analysis_year": 2023,
+        "status": "source_year_disagrees_with_date"
+      },
+      {
+        "case_id": "293",
+        "source_row": 3,
+        "raw_year": "2022",
+        "raw_date": "1/7/2023",
+        "analysis_year": 2023,
+        "status": "source_year_disagrees_with_date"
+      },
+      {
+        "case_id": "292",
+        "source_row": 4,
+        "raw_year": "2022",
+        "raw_date": "1/7/2023",
+        "analysis_year": 2023,
+        "status": "source_year_disagrees_with_date"
+      },
+      {
+        "case_id": "268",
+        "source_row": 28,
+        "raw_year": "2020",
+        "raw_date": "9/16/2022",
+        "analysis_year": 2022,
+        "status": "source_year_disagrees_with_date"
+      },
+      {
+        "case_id": "132",
+        "source_row": 164,
+        "raw_year": "202",
+        "raw_date": "9/17/2020",
+        "analysis_year": 2020,
+        "status": "malformed_source_year"
+      }
+    ],
+    "numeric_missing_counts": {
+      "Deaths": 0,
+      "Tesla driver": 177,
+      "Tesla occupant": 251,
+      "Other vehicle": 184,
+      "Cyclists/ Peds": 250,
+      "TSLA+cycl / peds": 113,
+      "Autopilot claimed": 259,
+      "Verified Tesla Autopilot Deaths": 278,
+      "Verified Tesla Autopilot Deaths + All Deaths Reported to NHTSA SGO": 270
+    }
+  }
+}

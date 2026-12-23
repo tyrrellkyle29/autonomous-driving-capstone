@@ -7,7 +7,7 @@ This project develops a vehicle object detector and separately analyzes the prov
 | Stage | Deliverable | Status |
 | --- | --- | --- |
 | 1 | Reproducible setup and raw data audit | Audit completed; dataset mismatches require resolution |
-| 2 | Image-label reconciliation, duplicate grouping, label visualization | Verified reconciliation; duplicate labels and date issues require review |
+| 2 | Image-label reconciliation, duplicate grouping, label visualization | Verified; exact conflicts quarantined, date-derived analysis years added |
 | 3 | Reproducible group-aware train/validation/test split | Pending |
 | 4 | Baseline object detector | Pending |
 | 5 | Model tuning and validation | Pending |
@@ -51,5 +51,13 @@ python src/reconcile_datasets.py --data-dir "/path/to/Capstone 1" --work-dir dat
 ```
 
 The command produces a complete ID disposition table, matched-image and annotation manifests, duplicate candidates, image overlays, and Tesla record dispositions. See [the Stage 2 verification notes](reports/stage-02-verification.md) for recorded checks and unresolved issues. Local data outputs are excluded from Git.
+
+### Resolve exact-image annotation conflicts and normalize accident dates
+
+```shell
+python src/resolve_conflicts.py --stage2 data/stage-02 --output data/cleaned --images "/path/to/Capstone 1/Part 1/Images.zip" --report reports/stage-02-cleaning.json
+```
+
+The command writes the training-candidate image and annotation manifests, a quarantine manifest, review images, and 294 Tesla case rows with ISO dates and a date-derived analysis year. See [cleaning decisions](reports/stage-02-cleaning-decisions.md). Raw year, date, annotation, and missing-value information remains available for audit.
 
 Raw course data, generated model weights, and local IDE settings are excluded from version control. The repository captures code, reproducibility requirements, aggregate evidence, and completed stage reports for the final portfolio.
