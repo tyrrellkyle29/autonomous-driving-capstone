@@ -9,7 +9,7 @@ This project develops a vehicle object detector and separately analyzes the prov
 | 1 | Reproducible setup and raw data audit | Audit completed; dataset mismatches require resolution |
 | 2 | Image-label reconciliation, duplicate grouping, label visualization | Verified; exact conflicts quarantined, date-derived analysis years added |
 | 3 | Reproducible group-aware train/validation/test split | Verified and frozen |
-| 4 | Baseline object detector | Pending |
+| 4 | Baseline object detector | Four-model pilot complete; SSDLite provisionally selected, accuracy gate pending full training |
 | 5 | Model tuning and validation | Pending |
 | 6 | Held-out evaluation and inference examples | Pending |
 | 7 | Accident record cleaning and exploratory analysis | Pending |
@@ -68,5 +68,19 @@ python src/verify_split.py --cleaned data/cleaned --splits data/stage-03 --repor
 ```
 
 The split uses 70% training, 15% validation and 15% test targets with connected similarity groups kept intact. The independent verifier checks all row memberships, annotations, duplicate groups, file hashes, decoded pixel hashes and recorded similarity links. See [Stage 3 verification](reports/stage-03-verification.md). Use the recorded checksums to verify the frozen files before model training and final evaluation.
+
+## Stage 4 architecture screening and baseline pilot
+
+Install the pinned packages in a project-local Python environment. The benchmark downloads official ImageNet backbone weights into the ignored model directory when they are unavailable locally. Run the data-lineage checks first, then compare candidates on a deterministic, class-covered pilot. Checkpoints are evaluated against the full validation set with common confidence and detection-count settings.
+
+```shell
+python src/verify_stages.py --source "/path/to/Capstone 1" --reports reports --splits data/stage-03 --output reports/stage-04-preflight.json
+python src/benchmark_detectors.py --split-dir data/stage-03 --verification reports/stage-03-verification.json --images "/path/to/Capstone 1/Part 1/Images.zip" --output models/stage-04 --report reports/stage-04-pilot.json --train-limit 96 --validation-limit 96 --epochs 2
+python src/evaluate_pilot.py --split-dir data/stage-03 --verification reports/stage-03-verification.json --images "/path/to/Capstone 1/Part 1/Images.zip" --pilot reports/stage-04-pilot.json --models models/stage-04 --report reports/stage-04-full-validation.json
+```
+
+The initial pilot is intended to demonstrate learnability and compare early baselines. The held-out test partition is reserved for final evaluation of a fully trained selected model.
+
+See [architecture review](reports/stage-04-architecture-review.md) and [baseline results](reports/stage-04-results.md) for the measured decision. The pilot checkpoint is a development artifact and cannot support a claim of final detector accuracy.
 
 Raw course data, generated model weights, and local IDE settings are excluded from version control. The repository captures code, reproducibility requirements, aggregate evidence, and completed stage reports for the final portfolio.

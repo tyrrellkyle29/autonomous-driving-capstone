@@ -1,0 +1,109 @@
+{
+  "validation_image_ids": 840,
+  "validation_annotations": 2715,
+  "score_threshold": 0.001,
+  "maximum_detections_per_image": 100,
+  "results": [
+    {
+      "architecture": "ssdlite320",
+      "checkpoint_sha256": "0eddb6165bc8c412c5eeeeca4e3d8166de88fb86d6f0eeed2e0490d926468adc",
+      "map_50_95": 0.001579028412030164,
+      "map_50": 0.006394483090879551,
+      "map_small": 0.0,
+      "map_medium": 0.0010724615035319245,
+      "map_large": 0.0040715171911871306,
+      "mean_recall_100": 0.01879090372969342,
+      "per_class_ap": {
+        "articulated_truck": 1.8420446695832372e-05,
+        "bicycle": 0.0,
+        "bus": 0.009284735442940702,
+        "car": 0.006982370787756515,
+        "motorcycle": 0.0,
+        "motorized_vehicle": 0.0,
+        "non-motorized_vehicle": 0.0,
+        "pedestrian": 0.0,
+        "pickup_truck": 0.0010837858549387536,
+        "single_unit_truck": 0.0,
+        "work_van": 0.0
+      },
+      "predictions": 84000,
+      "inference_seconds": 53.16476495899997
+    },
+    {
+      "architecture": "fasterrcnn_mobile320",
+      "checkpoint_sha256": "584b21e7ffe1cc17c8d13d9262ad6826341fa9c6b27907b2067861abf928f00b",
+      "map_50_95": 0.00024510682492016026,
+      "map_50": 0.001024354258974893,
+      "map_small": 1.5518793258636208e-06,
+      "map_medium": 0.00010349466265219327,
+      "map_large": 0.0006136953995746245,
+      "mean_recall_100": 0.010638922888146463,
+      "per_class_ap": {
+        "articulated_truck": 0.000957496062875465,
+        "bicycle": 0.0,
+        "bus": 0.0005242555134198364,
+        "car": 0.0006397562833206398,
+        "motorcycle": 0.0,
+        "motorized_vehicle": 4.6366660973916946e-05,
+        "non-motorized_vehicle": 0.0,
+        "pedestrian": 0.0,
+        "pickup_truck": 0.0003118009527687317,
+        "single_unit_truck": 0.00021649960076317284,
+        "work_van": 0.0
+      },
+      "predictions": 64095,
+      "inference_seconds": 72.37185579100014
+    },
+    {
+      "architecture": "retinanet_resnet50",
+      "checkpoint_sha256": "ebff1e51094271f5425de739a871f20eeaf1ff734515abf5ca3353da9316f72a",
+      "map_50_95": 0.00012104221523613626,
+      "map_50": 0.0006180022874438956,
+      "map_small": 3.963869980982181e-07,
+      "map_medium": 0.00014022464778108362,
+      "map_large": 0.005830583058305831,
+      "mean_recall_100": 0.005368295826311094,
+      "per_class_ap": {
+        "articulated_truck": 0.0,
+        "bicycle": 0.0,
+        "bus": 0.0,
+        "car": 0.001331464367597499,
+        "motorcycle": 0.0,
+        "motorized_vehicle": 0.0,
+        "non-motorized_vehicle": 0.0,
+        "pedestrian": 0.0,
+        "pickup_truck": 0.0,
+        "single_unit_truck": 0.0,
+        "work_van": 0.0
+      },
+      "predictions": 84000,
+      "inference_seconds": 133.737285833
+    },
+    {
+      "architecture": "fcos_resnet50",
+      "checkpoint_sha256": "9042b7d4c525e19ab48a8bfd5b7f377d6f4e93c4e7f59ec237d03cc70c11416d",
+      "map_50_95": 0.0,
+      "map_50": 0.0,
+      "map_small": 0.0,
+      "map_medium": 0.0,
+      "map_large": 0.0,
+      "mean_recall_100": 0.0,
+      "per_class_ap": {
+        "articulated_truck": 0.0,
+        "bicycle": 0.0,
+        "bus": 0.0,
+        "car": 0.0,
+        "motorcycle": 0.0,
+        "motorized_vehicle": 0.0,
+        "non-motorized_vehicle": 0.0,
+        "pedestrian": 0.0,
+        "pickup_truck": 0.0,
+        "single_unit_truck": 0.0,
+        "work_van": 0.0
+      },
+      "predictions": 84000,
+      "inference_seconds": 141.18395308300023
+    }
+  ],
+  "pilot_winner_full_validation": "ssdlite320"
+}
