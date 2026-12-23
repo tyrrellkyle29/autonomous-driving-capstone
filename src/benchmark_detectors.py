@@ -132,14 +132,14 @@ def coco_ground_truth(dataset, label_ids):
     return coco
 
 
-def evaluate(model, dataset, label_ids):
+def evaluate(model, dataset, label_ids, device='cpu'):
     model.eval()
     results = []
     start = time.monotonic()
     allowed_labels = set(label_ids.values())
     with torch.inference_mode():
         for index, (image, target) in enumerate(dataset, 1):
-            prediction = model([image])[0]
+            prediction = {key: value.cpu() for key, value in model([image.to(device)])[0].items()}
             for box, label, score in zip(prediction['boxes'], prediction['labels'], prediction['scores']):
                 x1, y1, x2, y2 = box.tolist()
                 if int(label) in allowed_labels:

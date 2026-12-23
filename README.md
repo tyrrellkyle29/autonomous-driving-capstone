@@ -10,7 +10,7 @@ This project develops a vehicle object detector and separately analyzes the prov
 | 2 | Image-label reconciliation, duplicate grouping, label visualization | Verified; exact conflicts quarantined, date-derived analysis years added |
 | 3 | Reproducible group-aware train/validation/test split | Verified and frozen |
 | 4 | Baseline object detector | Four-model pilot complete; SSDLite provisionally selected, accuracy gate pending full training |
-| 5 | Model tuning and validation | Pending |
+| 5 | Model tuning and validation | Initial full-data training: three verified epochs, further accuracy optimization needed |
 | 6 | Held-out evaluation and inference examples | Pending |
 | 7 | Accident record cleaning and exploratory analysis | Pending |
 | 8 | Final report, demonstration and portfolio release | Pending |
@@ -82,5 +82,15 @@ python src/evaluate_pilot.py --split-dir data/stage-03 --verification reports/st
 The initial pilot is intended to demonstrate learnability and compare early baselines. The held-out test partition is reserved for final evaluation of a fully trained selected model.
 
 See [architecture review](reports/stage-04-architecture-review.md) and [baseline results](reports/stage-04-results.md) for the measured decision. The pilot checkpoint is a development artifact and cannot support a claim of final detector accuracy.
+
+## Stage 5 full-data training
+
+The selected SSDLite pilot checkpoint was fine-tuned on all 3,909 training images. Each epoch checks complete unique image coverage and evaluates the entire frozen validation partition. The following command uses the Metal GPU when available; replace `--device mps` with `--device cpu` on other machines. For unsupported Metal operators, set the environment variable `PYTORCH_ENABLE_MPS_FALLBACK=1` in the shell or PyCharm run configuration.
+
+```shell
+python src/train_selected_detector.py --split-dir data/stage-03 --verification reports/stage-03-verification.json --images "/path/to/Capstone 1/Part 1/Images.zip" --pilot-results reports/stage-04-full-validation.json --pilot-checkpoint models/stage-04/ssdlite320.pt --output models/stage-05 --report reports/stage-05-training.json --epochs 3 --batch-size 8 --device mps
+```
+
+See [Stage 5 execution and verification](reports/stage-05-training-summary.md). All three checkpoints are stored locally under `models/stage-05/`; the selected checkpoint is `epoch-03.pt`. To continue the same configuration, add `--resume` and set `--epochs` to the desired cumulative epoch count. Do not use the test split during tuning.
 
 Raw course data, generated model weights, and local IDE settings are excluded from version control. The repository captures code, reproducibility requirements, aggregate evidence, and completed stage reports for the final portfolio.

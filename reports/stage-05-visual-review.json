@@ -1,0 +1,37 @@
+{
+  "validation_subset_seed": 42,
+  "confidence_threshold": 0.25,
+  "checkpoint": "epoch-03.pt",
+  "examples": [
+    {
+      "image_id": "00003468",
+      "ground_truth_count": 22,
+      "predictions_at_0_25": 6
+    },
+    {
+      "image_id": "00002531",
+      "ground_truth_count": 1,
+      "predictions_at_0_25": 2
+    },
+    {
+      "image_id": "00004313",
+      "ground_truth_count": 1,
+      "predictions_at_0_25": 3
+    },
+    {
+      "image_id": "00003925",
+      "ground_truth_count": 2,
+      "predictions_at_0_25": 3
+    },
+    {
+      "image_id": "00000604",
+      "ground_truth_count": 1,
+      "predictions_at_0_25": 0
+    },
+    {
+      "image_id": "00002410",
+      "ground_truth_count": 3,
+      "predictions_at_0_25": 6
+    }
+  ]
+}
