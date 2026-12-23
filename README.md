@@ -1,123 +1,72 @@
-# Autonomous Driving — AIML Capstone 1
+# Autonomous Driving | AIML Capstone 1
 
-This project develops a vehicle object detector and separately analyzes the provided Tesla fatal-accident records as specified by the course problem statement.
+> End-to-end vehicle object detection and historical Tesla fatal-accident analysis, with reproducible data validation, leakage-controlled model training, held-out evaluation, and documented limitations.
 
-## Milestones
+![Python](https://img.shields.io/badge/Python-3.13-3776AB) ![PyTorch](https://img.shields.io/badge/PyTorch-2.9.1-EE4C2C) ![Status](https://img.shields.io/badge/Capstone-completed-168877)
 
-| Stage | Deliverable | Status |
-| --- | --- | --- |
-| 1 | Reproducible setup and raw data audit | Audit completed; dataset mismatches require resolution |
-| 2 | Image-label reconciliation, duplicate grouping, label visualization | Verified; exact conflicts quarantined, date-derived analysis years added |
-| 3 | Reproducible group-aware train/validation/test split | Verified and frozen |
-| 4 | Baseline object detector | Four-model pilot complete; SSDLite provisionally selected, accuracy gate pending full training |
-| 5 | Model tuning and validation | Seven epochs completed; 320×320 Epoch 5 checkpoint selected and frozen from validation comparison |
-| 6 | Held-out evaluation and inference examples | Complete; 841 held-out images evaluated once with frozen configuration |
-| 7 | Accident record cleaning and exploratory analysis | Complete; 294 identified fatal cases and 353 reported deaths reconciled |
-| 8 | Final report, demonstration and portfolio release | Pending |
+## Project overview
 
-## Run in PyCharm
+The Simplilearn AIML Capstone 1 problem statement has two independent components. Part 1 uses a CNN detector to classify and localize 11 road-object classes. Part 2 analyzes historical fatal-accident cases involving Tesla vehicles and the dataset's Autopilot-related indicators.
 
-Open this repository as a Python project. Use a Python 3.13 interpreter for the audited environment, or a compatible interpreter with the pinned package installed. Select a virtual environment associated with the project and install dependencies:
+| Part 1 · Computer vision | Part 2 · Descriptive analytics |
+|---|---|
+| 5,590 cleaned images, 17,862 bounding boxes | 294 identified fatal-accident cases and 353 reported deaths |
+| 7 verified training epochs, four CNN architecture pilots | Daily, annual, geographic, casualty and vehicle-model analysis |
+| SSDLite MobileNetV3, 320×320 checkpoint selected by validation | 16 verified-field-positive cases, 19 dataset-coded verified deaths |
+| 841 unseen images evaluated once | Missing indicators preserved and overlapping fields reconciled |
 
-```shell
-python -m pip install -r requirements.txt
-```
+## Results
 
-Run the audit from the project root with a directory containing the original course datasets:
+### Part 1 — Vehicle detection
 
-```shell
-python src/audit_datasets.py --data-dir "/path/to/Capstone 1" --output reports/stage-01-audit.json
-```
+![Seven-epoch training history and final validation versus held-out test metrics](reports/figures/stage-08-model-performance.png)
 
-Expected source layout:
+| Frozen operating metric | Validation | Held-out test |
+|---|---:|---:|
+| Precision | 60.83% | 57.71% |
+| Recall | 39.01% | 31.62% |
+| F1 | 47.53% | 40.86% |
+| mAP50–95 | 11.40% | 9.87% |
+| mAP50 | 25.00% | 20.94% |
+
+The detector uses 320×320 inputs, tiled inference, fixed confidence 0.35, and validated overlap suppression. The held-out test produced 850 true positives, 623 false positives, and 1,838 false negatives. Results demonstrate learning and reproducibility, but rare-class and small-object detection remain weak. This educational model is unsuitable for safety-critical use.
+
+### Part 2 — Tesla accident and Autopilot analysis
+
+![Historical fatal-accident case distribution and Autopilot indicators](reports/figures/stage-07-tesla-analysis.png)
+
+The historical file covers April 2013 through January 2023, with 307 physical rows reconciled to 294 unique cases. The 2022 grouping has the highest recorded count at 93 cases. The USA accounts for 215 cases. The verified Autopilot-deaths field is positive in 16 cases and sums to 19 deaths; the broader verified-plus-SGO field is positive in 24 cases and sums to 27. These are overlapping source indicators. Missing fields do not demonstrate non-involvement, and exposure-normalized Autopilot risk cannot be estimated from fatality records alone.
+
+## Sequential project stages
+
+| Stage | Deliverable and evidence |
+|---|---|
+| 1 | [Source inventory and initial audit](reports/stage-01-verification.md) — 351,549 annotation rows and 307 Tesla source records verified |
+| 2 | [Data reconciliation and cleaning](reports/stage-02-cleaning-decisions.md) — missing images identified, 36 conflicting duplicate IDs quarantined, five date discrepancies flagged |
+| 3 | [Leakage-aware split](reports/stage-03-verification.md) — 3,909 train / 840 validation / 841 test images, zero detected cross-partition overlaps |
+| 4 | [Architecture comparison](reports/stage-04-results.md) — four CNN pilot models trained and evaluated |
+| 5 | [Final training and model freeze](reports/stage-05-final-training-summary.md) — seven epochs, 32,163 exposures, targeted rare/small-object crops and resolution comparison |
+| 6 | [Independent test results](reports/stage-06-evaluation-summary.md) — precision, recall, F1, per-class AP and qualitative review |
+| 7 | [Tesla safety analysis](reports/stage-07-tesla-safety-summary.md) — all descriptive analytics tasks and data limitations |
+| 8 | [Final integrity audit](reports/stage-08-verification.json) — 32 checks passed, both components compiled |
+
+## Reproduce the project
+
+Use the [complete step-by-step PyCharm and Python runbook](docs/REPRODUCIBILITY.md). It documents source directories, package versions, training and evaluation commands, and the original seven-epoch configuration. The project can run on CPU or an available Metal GPU.
 
 ```text
-Capstone 1/
-  Part 1/Images.zip
-  Part 1/labels.csv
-  Part 2/Tesla - Deaths.csv
+autonomous-driving-capstone/
+├── README.md               Portfolio overview
+├── docs/                   Reproducibility and submission traceability
+├── src/                    Audits, preprocessing, training, evaluation, analytics
+├── reports/                Verified stage evidence, metrics, and aggregate figures
+└── requirements.txt        Pinned dependencies
 ```
 
-The audit opens images directly from the ZIP and records source checksums, decoded image dimensions, annotation integrity, duplicate counts, and accident file structure. It writes aggregate results only to the chosen report path.
+The provided course data, individual image review sheets, local checkpoints, and private academic submission PDF are excluded from this public repository. The versioned reports include aggregate results and limited non-personal audit evidence. Supply the original datasets to reproduce the local files and training checkpoints. The academic PDF can be generated locally with `src/build_final_report.py` after completing the evidence pipeline.
 
-## Stage 1 review
+## Project limitations and sources
 
-See [the audit results](reports/stage-01-audit.json) and [verification notes](reports/stage-01-verification.md). Training requires resolution of the image-label coverage discrepancy and duplicate handling. Accident analysis requires review of non-case rows and coding of missing values.
+This capstone follows the supplied Simplilearn AIML problem statement. It uses course-provided image annotations and historic Tesla fatal-accident records. Model architecture references are documented in the [architecture review](reports/stage-04-architecture-review.md). NHTSA describes exposure and reporting limitations in its [Level 2 ADAS crash-reporting summary](https://www.nhtsa.gov/sites/nhtsa.gov/files/2022-06/ADAS-L2-SGO-Report-June-2022.pdf#page=4).
 
-## Stage 2 reconciliation
-
-```shell
-python src/reconcile_datasets.py --data-dir "/path/to/Capstone 1" --work-dir data/stage-02 --report reports/stage-02-reconciliation.json
-```
-
-The command produces a complete ID disposition table, matched-image and annotation manifests, duplicate candidates, image overlays, and Tesla record dispositions. See [the Stage 2 verification notes](reports/stage-02-verification.md) for recorded checks and unresolved issues. Local data outputs are excluded from Git.
-
-### Resolve exact-image annotation conflicts and normalize accident dates
-
-```shell
-python src/resolve_conflicts.py --stage2 data/stage-02 --output data/cleaned --images "/path/to/Capstone 1/Part 1/Images.zip" --report reports/stage-02-cleaning.json
-```
-
-The command writes the training-candidate image and annotation manifests, a quarantine manifest, review images, and 294 Tesla case rows with ISO dates and a date-derived analysis year. See [cleaning decisions](reports/stage-02-cleaning-decisions.md). Raw year, date, annotation, and missing-value information remains available for audit.
-
-## Stage 3 leakage-controlled split
-
-```shell
-python src/split_datasets.py --cleaned data/cleaned --stage2 data/stage-02 --images "/path/to/Capstone 1/Part 1/Images.zip" --output data/stage-03 --report reports/stage-03-split.json --seed 42
-python src/verify_split.py --cleaned data/cleaned --splits data/stage-03 --report reports/stage-03-verification.json
-```
-
-The split uses 70% training, 15% validation and 15% test targets with connected similarity groups kept intact. The independent verifier checks all row memberships, annotations, duplicate groups, file hashes, decoded pixel hashes and recorded similarity links. See [Stage 3 verification](reports/stage-03-verification.md). Use the recorded checksums to verify the frozen files before model training and final evaluation.
-
-## Stage 4 architecture screening and baseline pilot
-
-Install the pinned packages in a project-local Python environment. The benchmark downloads official ImageNet backbone weights into the ignored model directory when they are unavailable locally. Run the data-lineage checks first, then compare candidates on a deterministic, class-covered pilot. Checkpoints are evaluated against the full validation set with common confidence and detection-count settings.
-
-```shell
-python src/verify_stages.py --source "/path/to/Capstone 1" --reports reports --splits data/stage-03 --output reports/stage-04-preflight.json
-python src/benchmark_detectors.py --split-dir data/stage-03 --verification reports/stage-03-verification.json --images "/path/to/Capstone 1/Part 1/Images.zip" --output models/stage-04 --report reports/stage-04-pilot.json --train-limit 96 --validation-limit 96 --epochs 2
-python src/evaluate_pilot.py --split-dir data/stage-03 --verification reports/stage-03-verification.json --images "/path/to/Capstone 1/Part 1/Images.zip" --pilot reports/stage-04-pilot.json --models models/stage-04 --report reports/stage-04-full-validation.json
-```
-
-The initial pilot is intended to demonstrate learnability and compare early baselines. The held-out test partition is reserved for final evaluation of a fully trained selected model.
-
-See [architecture review](reports/stage-04-architecture-review.md) and [baseline results](reports/stage-04-results.md) for the measured decision. The pilot checkpoint is a development artifact and cannot support a claim of final detector accuracy.
-
-## Stage 5 full-data training
-
-The selected SSDLite pilot checkpoint was fine-tuned on all 3,909 training images. Each epoch checks complete unique image coverage and evaluates the entire frozen validation partition. The following command uses the Metal GPU when available; replace `--device mps` with `--device cpu` on other machines. For unsupported Metal operators, set the environment variable `PYTORCH_ENABLE_MPS_FALLBACK=1` in the shell or PyCharm run configuration.
-
-```shell
-python src/train_selected_detector.py --split-dir data/stage-03 --verification reports/stage-03-verification.json --images "/path/to/Capstone 1/Part 1/Images.zip" --pilot-results reports/stage-04-full-validation.json --pilot-checkpoint models/stage-04/ssdlite320.pt --output models/stage-05 --report reports/stage-05-training.json --epochs 3 --batch-size 8 --device mps
-```
-
-See [Stage 5 execution and verification](reports/stage-05-training-summary.md). All three checkpoints are stored locally under `models/stage-05/`; the selected checkpoint is `epoch-03.pt`. To continue the same configuration, add `--resume` and set `--epochs` to the desired cumulative epoch count. Do not use the test split during tuning.
-
-### Stage 5 targeted optimization
-
-```shell
-python src/optimize_detector.py --split-dir data/stage-03 --verification reports/stage-03-verification.json --images "/path/to/Capstone 1/Part 1/Images.zip" --initial-report reports/stage-05-training.json --initial-models models/stage-05 --weights-cache models/stage-04/weights_cache --output models/stage-05-optimized --report reports/stage-05-optimization.json --epochs 2 --extras 1200 --batch-size 8 --device mps
-python src/tune_inference.py --split-dir data/stage-03 --verification reports/stage-03-verification.json --images "/path/to/Capstone 1/Part 1/Images.zip" --initial-report reports/stage-05-training.json --initial-models models/stage-05 --optimization-report reports/stage-05-optimization.json --optimized-models models/stage-05-optimized --weights-cache models/stage-04/weights_cache --report reports/stage-05-inference-tuning.json --device mps
-```
-
-See [targeted optimization results](reports/stage-05-optimization-summary.md). The epoch-05 checkpoint and both the highest-AP and balanced inference configurations are documented. Small and rare object accuracy still needs improvement before final test evaluation.
-
-### Stage 5 final resolution experiment and selection
-
-Two additional high-resolution epochs (6 and 7) used a 512×512 network input, all 3,909 original training images, and 1,200 targeted training-only crops each. The 320×320 and 512×512 checkpoints were compared on the same validation images, seven suppression configurations, and eight confidence thresholds. Training stops at epoch 7. The frozen selection uses the 320×320 epoch-05 checkpoint with tiled inference, same-class NMS IoU 0.35, cross-class NMS IoU 0.80, and score threshold 0.35. See [final training and selection report](reports/stage-05-final-training-summary.md) and [frozen model specification](reports/stage-05-final-selection.json). No test predictions were generated during Stage 5.
-
-## Stage 6 final test evaluation
-
-The frozen checkpoint was evaluated once on all 841 held-out images and 2,688 annotations. See [final test evaluation](reports/stage-06-evaluation-summary.md) and [machine-readable test results](reports/stage-06-test-results.json). The evaluation records micro-averaged precision, recall, F1, COCO AP, per-class support, and a reproducible six-image qualitative review. Further model selection based on this test partition would compromise its independent evaluation status.
-
-The Python entry point is `src/evaluate_final_test.py`. It requires the original vehicle-image ZIP and refuses to run again if the final test report exists. The resulting local visual evidence is `data/stage-06/test-inference-review.jpg`.
-
-## Stage 7 Tesla accident and Autopilot analysis
-
-```shell
-python src/analyze_tesla_safety.py --source "/path/to/Capstone 1/Part 2/Tesla - Deaths.csv" --cleaned data/cleaned/tesla_clean_cases.csv --stage1 reports/stage-01-audit.json --output data/stage-07 --report reports/stage-07-tesla-analysis.json --figure reports/figures/stage-07-tesla-analysis.png
-```
-
-See [Stage 7 analysis and sequential methodology](reports/stage-07-tesla-safety-summary.md), [machine-readable calculations](reports/stage-07-tesla-analysis.json), and [summary figure](reports/figures/stage-07-tesla-analysis.png). The accident analysis is descriptive, separate from the vehicle detector, and treats missing Autopilot indicators as unknown. All source records and derived aggregates reconcile. Detailed exact-date and country/state breakdowns are generated locally under `data/stage-07/`.
-
-Raw course data, generated model weights, and local IDE settings are excluded from version control. The repository captures code, reproducibility requirements, aggregate evidence, and completed stage reports for the final portfolio.
+The code, data-quality checks, and documentation were developed with assistance from Codex. The results are measured on the supplied data and the holder's frozen evaluation partition. They are not a claim of road-safety suitability, causal Autopilot impact, or a complete census of accidents.

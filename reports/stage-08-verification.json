@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "checks": {
+    "raw source hash: Images.zip": true,
+    "raw source hash: labels.csv": true,
+    "raw source hash: Tesla - Deaths.csv": true,
+    "clean image count and IDs unique": true,
+    "clean image file hashes unique": true,
+    "quarantined IDs excluded": true,
+    "annotation counts and image membership": true,
+    "annotation rows unique": true,
+    "disjoint and complete split IDs": true,
+    "zero cross-split sha256 overlap": true,
+    "zero cross-split pixel_sha256 overlap": true,
+    "zero cross-split duplicate_group overlap": true,
+    "zero cross-split leakage_group overlap": true,
+    "zero cross-split candidate links": true,
+    "frozen train images hash": true,
+    "frozen train annotations hash": true,
+    "frozen validation images hash": true,
+    "frozen validation annotations hash": true,
+    "frozen test images hash": true,
+    "frozen test annotations hash": true,
+    "seven completed epochs": true,
+    "all seven checkpoint hashes": true,
+    "four pilot checkpoint hashes": true,
+    "selected checkpoint retained": true,
+    "final evaluation used frozen operating configuration": true,
+    "held-out metrics reconcile": true,
+    "unique Tesla case IDs and deaths": true,
+    "all 307 source records accounted for": true,
+    "all Tesla aggregate groups reconcile": true,
+    "verified Autopilot sums reconcile": true,
+    "unallocated casualty discrepancy retained": true,
+    "qualitative test review exists": true
+  },
+  "check_count": 32,
+  "data": {
+    "clean_images": 5590,
+    "clean_annotations": 17862,
+    "quarantined_image_ids": 36,
+    "split_counts": {
+      "train": 3909,
+      "test": 841,
+      "validation": 840
+    },
+    "tesla_cases": 294,
+    "tesla_deaths": 353
+  },
+  "no_model_retraining_or_test_reevaluation": true
+}
