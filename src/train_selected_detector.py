@@ -31,6 +31,7 @@ class TrainingDataset(DetectionDataset):
 def save_checkpoint(path, model, optimizer, epoch, label_ids, args):
     temporary = path.with_suffix('.tmp')
     torch.save({'architecture': 'ssdlite320', 'epoch': epoch, 'label_ids': label_ids,
+                'input_resolution': getattr(args, 'input_size', 320),
                 'model_state': {key: value.detach().cpu() for key, value in model.state_dict().items()},
                 'optimizer_state': optimizer.state_dict(), 'seed': args.seed}, temporary)
     temporary.replace(path)

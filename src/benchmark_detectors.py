@@ -113,6 +113,16 @@ def create_model(name, classes):
     raise ValueError(name)
 
 
+def set_ssdlite_resolution(model, size):
+    """Change the fixed square detector input while preserving its learned parameters."""
+    if size < 320 or size % 32:
+        raise ValueError('SSDLite input size must be at least 320 and divisible by 32')
+    model.transform.fixed_size = (size, size)
+    model.transform.min_size = (size,)
+    model.transform.max_size = size
+    return model
+
+
 def collate(batch):
     return tuple(zip(*batch))
 

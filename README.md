@@ -10,7 +10,7 @@ This project develops a vehicle object detector and separately analyzes the prov
 | 2 | Image-label reconciliation, duplicate grouping, label visualization | Verified; exact conflicts quarantined, date-derived analysis years added |
 | 3 | Reproducible group-aware train/validation/test split | Verified and frozen |
 | 4 | Baseline object detector | Four-model pilot complete; SSDLite provisionally selected, accuracy gate pending full training |
-| 5 | Model tuning and validation | Five verified epochs and seven inference configurations; improved validation, accuracy gate remains open |
+| 5 | Model tuning and validation | Seven epochs completed; 320×320 Epoch 5 checkpoint selected and frozen from validation comparison |
 | 6 | Held-out evaluation and inference examples | Pending |
 | 7 | Accident record cleaning and exploratory analysis | Pending |
 | 8 | Final report, demonstration and portfolio release | Pending |
@@ -101,5 +101,9 @@ python src/tune_inference.py --split-dir data/stage-03 --verification reports/st
 ```
 
 See [targeted optimization results](reports/stage-05-optimization-summary.md). The epoch-05 checkpoint and both the highest-AP and balanced inference configurations are documented. Small and rare object accuracy still needs improvement before final test evaluation.
+
+### Stage 5 final resolution experiment and selection
+
+Two additional high-resolution epochs (6 and 7) used a 512×512 network input, all 3,909 original training images, and 1,200 targeted training-only crops each. The 320×320 and 512×512 checkpoints were compared on the same validation images, seven suppression configurations, and eight confidence thresholds. Training stops at epoch 7. The frozen selection uses the 320×320 epoch-05 checkpoint with tiled inference, same-class NMS IoU 0.35, cross-class NMS IoU 0.80, and score threshold 0.35. See [final training and selection report](reports/stage-05-final-training-summary.md) and [frozen model specification](reports/stage-05-final-selection.json). No test predictions were generated.
 
 Raw course data, generated model weights, and local IDE settings are excluded from version control. The repository captures code, reproducibility requirements, aggregate evidence, and completed stage reports for the final portfolio.

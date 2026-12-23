@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 import torch
 
-from benchmark_detectors import DetectionDataset, create_model, digest, evaluate, read_rows, verify_partition
+from benchmark_detectors import DetectionDataset, create_model, digest, evaluate, read_rows, set_ssdlite_resolution, verify_partition
 from train_selected_detector import make_optimizer, save_checkpoint, train_epoch
 
 
@@ -97,6 +97,8 @@ def main():
     parser.add_argument('--backbone-lr', type=float, default=0.0005)
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--device', choices=('mps', 'cpu'), default='cpu')
+    parser.add_argument('--input-size', type=int, default=320)
+    parser.add_argument('--resolution-control', action='store_true', help='Evaluate the starting checkpoint at the new input size before updating weights')
     args = parser.parse_args()
     torch.set_num_threads(2)
     torch.hub.set_dir(str(args.weights_cache))
@@ -121,20 +123,26 @@ def main():
     assert (len(train_images) + args.extras) % args.batch_size != 1
     model = create_model('ssdlite320', len(label_ids) + 1)
     model.load_state_dict(checkpoint['model_state'])
+    set_ssdlite_resolution(model, args.input_size)
     model.score_thresh = 0.001
     model.detections_per_img = 100
     model.to(args.device)
     optimizer = make_optimizer(model, args)
     report = {'architecture': 'ssdlite320', 'source_checkpoint_sha256': best_prior['checkpoint_sha256'],
               'baseline_validation': best_prior['validation'], 'seed': args.seed, 'device': args.device,
-              'head_lr': args.head_lr, 'backbone_lr': args.backbone_lr, 'batch_size': args.batch_size,
+              'head_lr': args.head_lr, 'backbone_lr': args.backbone_lr, 'batch_size': args.batch_size, 'input_resolution': args.input_size,
               'train_images': len(train_images), 'validation_images': len(val_images),
               'extra_train_crops_per_epoch': args.extras, 'rare_class_threshold': 250,
               'small_object_area_at_320_threshold': 1024, 'epochs': [], 'best_epoch': None}
     best_score = best_prior['validation']['map_50_95']
-    start_epoch = len(prior['epochs']) + 1
+    experiment_score = -1.0
+    start_epoch = max(row['epoch'] for row in prior['epochs']) + 1
     with ZipFile(args.images) as archive:
         validation = DetectionDataset(archive, val_images, val_annotations, label_ids)
+        if args.resolution_control:
+            print(f'Evaluating unmodified starting checkpoint at {args.input_size}x{args.input_size} before training', flush=True)
+            report['resolution_control_validation'] = evaluate(model, validation, label_ids, args.device)
+            args.report.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
         for epoch in range(start_epoch, start_epoch + args.epochs):
             train = TargetedTrainingDataset(archive, train_images, train_annotations, label_ids, args.extras, args.seed + epoch)
             result = train_epoch(model, train, optimizer, args, epoch, args.device)
@@ -148,6 +156,10 @@ def main():
             result['checkpoint'] = path.name
             result['checkpoint_sha256'] = digest(path)
             report['epochs'].append(result)
+            if result['validation']['map_50_95'] > experiment_score:
+                experiment_score = result['validation']['map_50_95']
+                report['best_experiment_epoch'] = epoch
+                report['best_experiment_checkpoint'] = path.name
             if result['validation']['map_50_95'] > best_score:
                 best_score = result['validation']['map_50_95']
                 report['best_epoch'] = epoch
