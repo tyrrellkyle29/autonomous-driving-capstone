@@ -12,7 +12,7 @@ This project develops a vehicle object detector and separately analyzes the prov
 | 4 | Baseline object detector | Four-model pilot complete; SSDLite provisionally selected, accuracy gate pending full training |
 | 5 | Model tuning and validation | Seven epochs completed; 320×320 Epoch 5 checkpoint selected and frozen from validation comparison |
 | 6 | Held-out evaluation and inference examples | Complete; 841 held-out images evaluated once with frozen configuration |
-| 7 | Accident record cleaning and exploratory analysis | Pending |
+| 7 | Accident record cleaning and exploratory analysis | Complete; 294 identified fatal cases and 353 reported deaths reconciled |
 | 8 | Final report, demonstration and portfolio release | Pending |
 
 ## Run in PyCharm
@@ -111,5 +111,13 @@ Two additional high-resolution epochs (6 and 7) used a 512×512 network input, a
 The frozen checkpoint was evaluated once on all 841 held-out images and 2,688 annotations. See [final test evaluation](reports/stage-06-evaluation-summary.md) and [machine-readable test results](reports/stage-06-test-results.json). The evaluation records micro-averaged precision, recall, F1, COCO AP, per-class support, and a reproducible six-image qualitative review. Further model selection based on this test partition would compromise its independent evaluation status.
 
 The Python entry point is `src/evaluate_final_test.py`. It requires the original vehicle-image ZIP and refuses to run again if the final test report exists. The resulting local visual evidence is `data/stage-06/test-inference-review.jpg`.
+
+## Stage 7 Tesla accident and Autopilot analysis
+
+```shell
+python src/analyze_tesla_safety.py --source "/path/to/Capstone 1/Part 2/Tesla - Deaths.csv" --cleaned data/cleaned/tesla_clean_cases.csv --stage1 reports/stage-01-audit.json --output data/stage-07 --report reports/stage-07-tesla-analysis.json --figure reports/figures/stage-07-tesla-analysis.png
+```
+
+See [Stage 7 analysis and sequential methodology](reports/stage-07-tesla-safety-summary.md), [machine-readable calculations](reports/stage-07-tesla-analysis.json), and [summary figure](reports/figures/stage-07-tesla-analysis.png). The accident analysis is descriptive, separate from the vehicle detector, and treats missing Autopilot indicators as unknown. All source records and derived aggregates reconcile. Detailed exact-date and country/state breakdowns are generated locally under `data/stage-07/`.
 
 Raw course data, generated model weights, and local IDE settings are excluded from version control. The repository captures code, reproducibility requirements, aggregate evidence, and completed stage reports for the final portfolio.

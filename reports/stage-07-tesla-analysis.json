@@ -1,0 +1,1325 @@
+{
+  "dataset": {
+    "source_sha256": "b987661e0c6cd42154afa7be34a9d57b3d8afd7e53487eebc409337300eeb0bc",
+    "source_rows": 307,
+    "identified_cases": 294,
+    "excluded_non_case_rows": 13,
+    "deaths": 353,
+    "first_date": "2013-04-02",
+    "last_date": "2023-01-17",
+    "date_year_flagged_cases": 5,
+    "deaths_per_accident_distribution": {
+      "1": 247,
+      "2": 38,
+      "3": 6,
+      "4": 3
+    },
+    "multiple_fatality_cases": 47,
+    "mean_deaths_per_case": 1.2006802721088434
+  },
+  "field_definitions": {
+    "positive": "numeric value > 0",
+    "missing": "blank, dash, or unparsed; never confirmed zero",
+    "country_normalization": "Holland \u2192 Netherlands; raw country retained",
+    "state_normalization": "USA postal codes only; HA remains unverified; non-USA state not recorded",
+    "year": "calendar year derived from supplied Date; five disagreements flagged"
+  },
+  "casualty_roles": {
+    "Tesla driver": {
+      "positive_cases": 117,
+      "positive_case_share": 0.3979591836734694,
+      "numeric_sum": 117,
+      "positive_value_distribution": {
+        "1": 117
+      },
+      "deaths_in_positive_cases": 148,
+      "explicit_zero_cases": 0,
+      "dash_cases": 172,
+      "blank_cases": 5,
+      "other_unparsed_cases": 0
+    },
+    "Tesla occupant": {
+      "positive_cases": 43,
+      "positive_case_share": 0.14625850340136054,
+      "numeric_sum": 48,
+      "positive_value_distribution": {
+        "1": 39,
+        "2": 3,
+        "3": 1
+      },
+      "deaths_in_positive_cases": 72,
+      "explicit_zero_cases": 0,
+      "dash_cases": 242,
+      "blank_cases": 9,
+      "other_unparsed_cases": 0
+    },
+    "Other vehicle": {
+      "positive_cases": 110,
+      "positive_case_share": 0.3741496598639456,
+      "numeric_sum": 130,
+      "positive_value_distribution": {
+        "1": 95,
+        "2": 11,
+        "3": 3,
+        "4": 1
+      },
+      "deaths_in_positive_cases": 137,
+      "explicit_zero_cases": 0,
+      "dash_cases": 180,
+      "blank_cases": 4,
+      "other_unparsed_cases": 0
+    },
+    "Cyclists/ Peds": {
+      "positive_cases": 44,
+      "positive_case_share": 0.14965986394557823,
+      "numeric_sum": 46,
+      "positive_value_distribution": {
+        "1": 42,
+        "2": 2
+      },
+      "deaths_in_positive_cases": 48,
+      "explicit_zero_cases": 0,
+      "dash_cases": 247,
+      "blank_cases": 3,
+      "other_unparsed_cases": 0
+    }
+  },
+  "role_field_reconciliation": {
+    "role_numeric_total": 341,
+    "unallocated_deaths": 12,
+    "mismatch_cases": [
+      {
+        "case_id": "257",
+        "deaths": 3,
+        "sum_recorded_role_values": 0
+      },
+      {
+        "case_id": "216",
+        "deaths": 1,
+        "sum_recorded_role_values": 0
+      },
+      {
+        "case_id": "215",
+        "deaths": 1,
+        "sum_recorded_role_values": 0
+      },
+      {
+        "case_id": "188",
+        "deaths": 1,
+        "sum_recorded_role_values": 0
+      },
+      {
+        "case_id": "173",
+        "deaths": 1,
+        "sum_recorded_role_values": 0
+      },
+      {
+        "case_id": "157",
+        "deaths": 2,
+        "sum_recorded_role_values": 0
+      },
+      {
+        "case_id": "155",
+        "deaths": 2,
+        "sum_recorded_role_values": 0
+      },
+      {
+        "case_id": "85",
+        "deaths": 1,
+        "sum_recorded_role_values": 0
+      }
+    ],
+    "combined_field": {
+      "positive_cases": 181,
+      "positive_case_share": 0.6156462585034014,
+      "numeric_sum": 210,
+      "positive_value_distribution": {
+        "1": 157,
+        "2": 20,
+        "3": 3,
+        "4": 1
+      },
+      "deaths_in_positive_cases": 220,
+      "explicit_zero_cases": 0,
+      "dash_cases": 111,
+      "blank_cases": 2,
+      "other_unparsed_cases": 0
+    }
+  },
+  "driver_or_occupant_and_cyclist_pedestrian_cases": 1,
+  "occupant_positive_case_share": 0.14625850340136054,
+  "driver_or_occupant_positive_cases": 139,
+  "known_model_cases": 111,
+  "unknown_or_unverified_model_cases": 183,
+  "autopilot": {
+    "Autopilot claimed": {
+      "positive_cases": 35,
+      "positive_case_share": 0.11904761904761904,
+      "numeric_sum": 38,
+      "positive_value_distribution": {
+        "1": 32,
+        "2": 3
+      },
+      "deaths_in_positive_cases": 43,
+      "explicit_zero_cases": 0,
+      "dash_cases": 241,
+      "blank_cases": 18,
+      "other_unparsed_cases": 0
+    },
+    "Verified Tesla Autopilot Deaths": {
+      "positive_cases": 16,
+      "positive_case_share": 0.05442176870748299,
+      "numeric_sum": 19,
+      "positive_value_distribution": {
+        "1": 13,
+        "2": 3
+      },
+      "deaths_in_positive_cases": 19,
+      "explicit_zero_cases": 0,
+      "dash_cases": 274,
+      "blank_cases": 4,
+      "other_unparsed_cases": 0
+    },
+    "Verified Tesla Autopilot Deaths + All Deaths Reported to NHTSA SGO": {
+      "positive_cases": 24,
+      "positive_case_share": 0.08163265306122448,
+      "numeric_sum": 27,
+      "positive_value_distribution": {
+        "1": 21,
+        "2": 3
+      },
+      "deaths_in_positive_cases": 27,
+      "explicit_zero_cases": 0,
+      "dash_cases": 269,
+      "blank_cases": 1,
+      "other_unparsed_cases": 0
+    }
+  },
+  "autopilot_membership": [
+    {
+      "claimed_positive": false,
+      "verified_positive": false,
+      "broader_positive": false,
+      "cases": 257
+    },
+    {
+      "claimed_positive": false,
+      "verified_positive": true,
+      "broader_positive": true,
+      "cases": 2
+    },
+    {
+      "claimed_positive": true,
+      "verified_positive": false,
+      "broader_positive": false,
+      "cases": 13
+    },
+    {
+      "claimed_positive": true,
+      "verified_positive": false,
+      "broader_positive": true,
+      "cases": 8
+    },
+    {
+      "claimed_positive": true,
+      "verified_positive": true,
+      "broader_positive": true,
+      "cases": 14
+    }
+  ],
+  "verified_positive_without_numeric_claim": 2,
+  "verified_positive_in_broad_field": 16,
+  "verified_death_counts_exceed_all_deaths": 0,
+  "annual_excluding_flagged_dates": [
+    {
+      "year": 2013,
+      "cases": 2,
+      "deaths": 3,
+      "claimed_positive_cases": 0,
+      "verified_positive_cases": 0,
+      "verified_deaths": 0,
+      "broader_reported_deaths": 0
+    },
+    {
+      "year": 2014,
+      "cases": 4,
+      "deaths": 6,
+      "claimed_positive_cases": 0,
+      "verified_positive_cases": 0,
+      "verified_deaths": 0,
+      "broader_reported_deaths": 0
+    },
+    {
+      "year": 2015,
+      "cases": 5,
+      "deaths": 5,
+      "claimed_positive_cases": 0,
+      "verified_positive_cases": 0,
+      "verified_deaths": 0,
+      "broader_reported_deaths": 0
+    },
+    {
+      "year": 2016,
+      "cases": 15,
+      "deaths": 16,
+      "claimed_positive_cases": 2,
+      "verified_positive_cases": 2,
+      "verified_deaths": 2,
+      "broader_reported_deaths": 2
+    },
+    {
+      "year": 2017,
+      "cases": 11,
+      "deaths": 11,
+      "claimed_positive_cases": 0,
+      "verified_positive_cases": 0,
+      "verified_deaths": 0,
+      "broader_reported_deaths": 0
+    },
+    {
+      "year": 2018,
+      "cases": 18,
+      "deaths": 21,
+      "claimed_positive_cases": 2,
+      "verified_positive_cases": 2,
+      "verified_deaths": 2,
+      "broader_reported_deaths": 2
+    },
+    {
+      "year": 2019,
+      "cases": 46,
+      "deaths": 50,
+      "claimed_positive_cases": 9,
+      "verified_positive_cases": 5,
+      "verified_deaths": 6,
+      "broader_reported_deaths": 7
+    },
+    {
+      "year": 2020,
+      "cases": 38,
+      "deaths": 46,
+      "claimed_positive_cases": 6,
+      "verified_positive_cases": 1,
+      "verified_deaths": 1,
+      "broader_reported_deaths": 2
+    },
+    {
+      "year": 2021,
+      "cases": 58,
+      "deaths": 75,
+      "claimed_positive_cases": 4,
+      "verified_positive_cases": 1,
+      "verified_deaths": 1,
+      "broader_reported_deaths": 2
+    },
+    {
+      "year": 2022,
+      "cases": 92,
+      "deaths": 115,
+      "claimed_positive_cases": 10,
+      "verified_positive_cases": 5,
+      "verified_deaths": 7,
+      "broader_reported_deaths": 11
+    }
+  ],
+  "daily_summary": {
+    "distinct_recorded_dates": 263,
+    "maximum_cases_on_date": 3,
+    "maximum_deaths_on_date": 5
+  },
+  "tables": {
+    "annual": [
+      {
+        "year": 2013,
+        "cases": 2,
+        "deaths": 3,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "year": 2014,
+        "cases": 4,
+        "deaths": 6,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "year": 2015,
+        "cases": 5,
+        "deaths": 5,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "year": 2016,
+        "cases": 15,
+        "deaths": 16,
+        "claimed_positive_cases": 2,
+        "verified_positive_cases": 2,
+        "verified_deaths": 2,
+        "broader_reported_deaths": 2
+      },
+      {
+        "year": 2017,
+        "cases": 11,
+        "deaths": 11,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "year": 2018,
+        "cases": 18,
+        "deaths": 21,
+        "claimed_positive_cases": 2,
+        "verified_positive_cases": 2,
+        "verified_deaths": 2,
+        "broader_reported_deaths": 2
+      },
+      {
+        "year": 2019,
+        "cases": 46,
+        "deaths": 50,
+        "claimed_positive_cases": 9,
+        "verified_positive_cases": 5,
+        "verified_deaths": 6,
+        "broader_reported_deaths": 7
+      },
+      {
+        "year": 2020,
+        "cases": 39,
+        "deaths": 47,
+        "claimed_positive_cases": 7,
+        "verified_positive_cases": 1,
+        "verified_deaths": 1,
+        "broader_reported_deaths": 3
+      },
+      {
+        "year": 2021,
+        "cases": 58,
+        "deaths": 75,
+        "claimed_positive_cases": 4,
+        "verified_positive_cases": 1,
+        "verified_deaths": 1,
+        "broader_reported_deaths": 2
+      },
+      {
+        "year": 2022,
+        "cases": 93,
+        "deaths": 116,
+        "claimed_positive_cases": 11,
+        "verified_positive_cases": 5,
+        "verified_deaths": 7,
+        "broader_reported_deaths": 11
+      },
+      {
+        "year": 2023,
+        "cases": 3,
+        "deaths": 3,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      }
+    ],
+    "country": [
+      {
+        "country": "Australia",
+        "cases": 2,
+        "deaths": 2,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Austria",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Belgium",
+        "cases": 2,
+        "deaths": 2,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Canada",
+        "cases": 10,
+        "deaths": 12,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "China",
+        "cases": 16,
+        "deaths": 20,
+        "claimed_positive_cases": 2,
+        "verified_positive_cases": 1,
+        "verified_deaths": 1,
+        "broader_reported_deaths": 1
+      },
+      {
+        "country": "Denmark",
+        "cases": 2,
+        "deaths": 2,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Finland",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "France",
+        "cases": 2,
+        "deaths": 3,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Germany",
+        "cases": 11,
+        "deaths": 16,
+        "claimed_positive_cases": 2,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Japan",
+        "cases": 2,
+        "deaths": 3,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 1,
+        "verified_deaths": 1,
+        "broader_reported_deaths": 1
+      },
+      {
+        "country": "Mexico",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Netherlands",
+        "cases": 9,
+        "deaths": 9,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Norway",
+        "cases": 4,
+        "deaths": 4,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 1,
+        "verified_deaths": 1,
+        "broader_reported_deaths": 1
+      },
+      {
+        "country": "Portugal",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Slovenia",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "South Korea",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Spain",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Switzerland",
+        "cases": 3,
+        "deaths": 3,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Taiwan",
+        "cases": 3,
+        "deaths": 3,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "UK",
+        "cases": 5,
+        "deaths": 5,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "cases": 215,
+        "deaths": 261,
+        "claimed_positive_cases": 27,
+        "verified_positive_cases": 13,
+        "verified_deaths": 16,
+        "broader_reported_deaths": 24
+      },
+      {
+        "country": "Ukraine",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      }
+    ],
+    "state": [
+      {
+        "country": "Australia",
+        "state": "Not recorded (outside USA)",
+        "cases": 2,
+        "deaths": 2,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Austria",
+        "state": "Not recorded (outside USA)",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Belgium",
+        "state": "Not recorded (outside USA)",
+        "cases": 2,
+        "deaths": 2,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Canada",
+        "state": "Not recorded (outside USA)",
+        "cases": 10,
+        "deaths": 12,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "China",
+        "state": "Not recorded (outside USA)",
+        "cases": 16,
+        "deaths": 20,
+        "claimed_positive_cases": 2,
+        "verified_positive_cases": 1,
+        "verified_deaths": 1,
+        "broader_reported_deaths": 1
+      },
+      {
+        "country": "Denmark",
+        "state": "Not recorded (outside USA)",
+        "cases": 2,
+        "deaths": 2,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Finland",
+        "state": "Not recorded (outside USA)",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "France",
+        "state": "Not recorded (outside USA)",
+        "cases": 2,
+        "deaths": 3,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Germany",
+        "state": "Not recorded (outside USA)",
+        "cases": 11,
+        "deaths": 16,
+        "claimed_positive_cases": 2,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Japan",
+        "state": "Not recorded (outside USA)",
+        "cases": 2,
+        "deaths": 3,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 1,
+        "verified_deaths": 1,
+        "broader_reported_deaths": 1
+      },
+      {
+        "country": "Mexico",
+        "state": "Not recorded (outside USA)",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Netherlands",
+        "state": "Not recorded (outside USA)",
+        "cases": 9,
+        "deaths": 9,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Norway",
+        "state": "Not recorded (outside USA)",
+        "cases": 4,
+        "deaths": 4,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 1,
+        "verified_deaths": 1,
+        "broader_reported_deaths": 1
+      },
+      {
+        "country": "Portugal",
+        "state": "Not recorded (outside USA)",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Slovenia",
+        "state": "Not recorded (outside USA)",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "South Korea",
+        "state": "Not recorded (outside USA)",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Spain",
+        "state": "Not recorded (outside USA)",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Switzerland",
+        "state": "Not recorded (outside USA)",
+        "cases": 3,
+        "deaths": 3,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Taiwan",
+        "state": "Not recorded (outside USA)",
+        "cases": 3,
+        "deaths": 3,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "UK",
+        "state": "Not recorded (outside USA)",
+        "cases": 5,
+        "deaths": 5,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "AL",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "AR",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "AZ",
+        "cases": 8,
+        "deaths": 11,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "CA",
+        "cases": 91,
+        "deaths": 110,
+        "claimed_positive_cases": 13,
+        "verified_positive_cases": 4,
+        "verified_deaths": 5,
+        "broader_reported_deaths": 9
+      },
+      {
+        "country": "USA",
+        "state": "CO",
+        "cases": 2,
+        "deaths": 2,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 1
+      },
+      {
+        "country": "USA",
+        "state": "DE",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "FL",
+        "cases": 32,
+        "deaths": 40,
+        "claimed_positive_cases": 6,
+        "verified_positive_cases": 5,
+        "verified_deaths": 6,
+        "broader_reported_deaths": 7
+      },
+      {
+        "country": "USA",
+        "state": "GA",
+        "cases": 9,
+        "deaths": 9,
+        "claimed_positive_cases": 2,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 1
+      },
+      {
+        "country": "USA",
+        "state": "HI",
+        "cases": 2,
+        "deaths": 2,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "IA",
+        "cases": 2,
+        "deaths": 2,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "ID",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "IL",
+        "cases": 3,
+        "deaths": 3,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "IN",
+        "cases": 2,
+        "deaths": 3,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 1,
+        "verified_deaths": 1,
+        "broader_reported_deaths": 1
+      },
+      {
+        "country": "USA",
+        "state": "MA",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "MD",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "ME",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "MI",
+        "cases": 2,
+        "deaths": 4,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "MO",
+        "cases": 4,
+        "deaths": 4,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "NC",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "NH",
+        "cases": 2,
+        "deaths": 2,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "NJ",
+        "cases": 3,
+        "deaths": 3,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "NV",
+        "cases": 4,
+        "deaths": 4,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "NY",
+        "cases": 6,
+        "deaths": 7,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 1,
+        "verified_deaths": 1,
+        "broader_reported_deaths": 1
+      },
+      {
+        "country": "USA",
+        "state": "OH",
+        "cases": 6,
+        "deaths": 6,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "OR",
+        "cases": 2,
+        "deaths": 3,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "PA",
+        "cases": 7,
+        "deaths": 8,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 1
+      },
+      {
+        "country": "USA",
+        "state": "SC",
+        "cases": 2,
+        "deaths": 4,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 1,
+        "verified_deaths": 2,
+        "broader_reported_deaths": 2
+      },
+      {
+        "country": "USA",
+        "state": "TN",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "TX",
+        "cases": 4,
+        "deaths": 6,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "UT",
+        "cases": 5,
+        "deaths": 8,
+        "claimed_positive_cases": 1,
+        "verified_positive_cases": 1,
+        "verified_deaths": 1,
+        "broader_reported_deaths": 1
+      },
+      {
+        "country": "USA",
+        "state": "Unverified (HA)",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "VA",
+        "cases": 4,
+        "deaths": 7,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "USA",
+        "state": "WA",
+        "cases": 3,
+        "deaths": 3,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "country": "Ukraine",
+        "state": "Not recorded (outside USA)",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      }
+    ],
+    "weekday": [
+      {
+        "weekday": "Friday",
+        "cases": 45,
+        "deaths": 52,
+        "claimed_positive_cases": 4,
+        "verified_positive_cases": 3,
+        "verified_deaths": 3,
+        "broader_reported_deaths": 3
+      },
+      {
+        "weekday": "Monday",
+        "cases": 43,
+        "deaths": 49,
+        "claimed_positive_cases": 3,
+        "verified_positive_cases": 2,
+        "verified_deaths": 2,
+        "broader_reported_deaths": 2
+      },
+      {
+        "weekday": "Saturday",
+        "cases": 53,
+        "deaths": 62,
+        "claimed_positive_cases": 5,
+        "verified_positive_cases": 2,
+        "verified_deaths": 2,
+        "broader_reported_deaths": 4
+      },
+      {
+        "weekday": "Sunday",
+        "cases": 49,
+        "deaths": 64,
+        "claimed_positive_cases": 6,
+        "verified_positive_cases": 4,
+        "verified_deaths": 5,
+        "broader_reported_deaths": 5
+      },
+      {
+        "weekday": "Thursday",
+        "cases": 28,
+        "deaths": 30,
+        "claimed_positive_cases": 6,
+        "verified_positive_cases": 2,
+        "verified_deaths": 2,
+        "broader_reported_deaths": 5
+      },
+      {
+        "weekday": "Tuesday",
+        "cases": 35,
+        "deaths": 45,
+        "claimed_positive_cases": 3,
+        "verified_positive_cases": 1,
+        "verified_deaths": 2,
+        "broader_reported_deaths": 4
+      },
+      {
+        "weekday": "Wednesday",
+        "cases": 41,
+        "deaths": 51,
+        "claimed_positive_cases": 8,
+        "verified_positive_cases": 2,
+        "verified_deaths": 3,
+        "broader_reported_deaths": 4
+      }
+    ],
+    "model": [
+      {
+        "model": "Model 3",
+        "cases": 39,
+        "deaths": 47,
+        "claimed_positive_cases": 10,
+        "verified_positive_cases": 6,
+        "verified_deaths": 7,
+        "broader_reported_deaths": 11
+      },
+      {
+        "model": "Model S",
+        "cases": 45,
+        "deaths": 53,
+        "claimed_positive_cases": 7,
+        "verified_positive_cases": 4,
+        "verified_deaths": 5,
+        "broader_reported_deaths": 5
+      },
+      {
+        "model": "Model X",
+        "cases": 17,
+        "deaths": 19,
+        "claimed_positive_cases": 4,
+        "verified_positive_cases": 1,
+        "verified_deaths": 1,
+        "broader_reported_deaths": 2
+      },
+      {
+        "model": "Model Y",
+        "cases": 10,
+        "deaths": 13,
+        "claimed_positive_cases": 2,
+        "verified_positive_cases": 1,
+        "verified_deaths": 1,
+        "broader_reported_deaths": 2
+      },
+      {
+        "model": "Unknown",
+        "cases": 181,
+        "deaths": 219,
+        "claimed_positive_cases": 12,
+        "verified_positive_cases": 4,
+        "verified_deaths": 5,
+        "broader_reported_deaths": 7
+      },
+      {
+        "model": "Unverified code 1",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      },
+      {
+        "model": "Unverified code 2",
+        "cases": 1,
+        "deaths": 1,
+        "claimed_positive_cases": 0,
+        "verified_positive_cases": 0,
+        "verified_deaths": 0,
+        "broader_reported_deaths": 0
+      }
+    ]
+  },
+  "table_files": {
+    "annual": "annual.csv",
+    "daily": "daily.csv",
+    "country": "country.csv",
+    "state": "state.csv",
+    "year_country_state": "year_country_state.csv",
+    "day_country_state": "day_country_state.csv",
+    "weekday_country_state": "weekday_country_state.csv",
+    "weekday": "weekday.csv",
+    "model": "model.csv",
+    "autopilot_annual": "autopilot_annual.csv",
+    "autopilot_model": "autopilot_model.csv"
+  },
+  "case_fatalities_file": "case_fatalities.csv",
+  "limitations": [
+    "Dataset contains reported fatal cases only; no total crashes, driving miles, fleet exposure, or comparable manual-driving condition.",
+    "Autopilot fields overlap and are dataset-coded; missing values do not demonstrate non-involvement.",
+    "The Other vehicle and Cyclists/Peds fields do not establish all collision events; positive counts are observed indicators in fatal cases.",
+    "2023 is partial and historical year/date discrepancies are not independently source-verified."
+  ]
+}
