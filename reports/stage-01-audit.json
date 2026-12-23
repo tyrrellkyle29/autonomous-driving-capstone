@@ -1,0 +1,140 @@
+{
+  "sources": {
+    "Images.zip": {
+      "bytes": 140541579,
+      "sha256": "90ba75699eefb3df6b4ed41f6cd15599078ad50922d767e9a1454aef0580e30a"
+    },
+    "labels.csv": {
+      "bytes": 11278610,
+      "sha256": "89ff69dbfb7a35b57221ef773e0a594b9e4a27b4ace003236f93621e07acac1e"
+    },
+    "Tesla - Deaths.csv": {
+      "bytes": 127654,
+      "sha256": "b987661e0c6cd42154afa7be34a9d57b3d8afd7e53487eebc409337300eeb0bc"
+    }
+  },
+  "images": {
+    "archive_members": 5626,
+    "image_count": 5626,
+    "unique_readable_image_ids": 5626,
+    "unreadable_images": 0,
+    "dimensions": {
+      "342x228": 1164,
+      "720x480": 4462
+    },
+    "exact_duplicate_image_files": 18
+  },
+  "labels": {
+    "annotation_rows": 351549,
+    "unique_labeled_images": 110000,
+    "images_without_annotations": 0,
+    "label_ids_without_readable_image": 104374,
+    "classes": {
+      "car": 233497,
+      "pickup_truck": 44283,
+      "motorized_vehicle": 25845,
+      "bus": 10598,
+      "articulated_truck": 9301,
+      "work_van": 8709,
+      "pedestrian": 7128,
+      "single_unit_truck": 5741,
+      "non-motorized_vehicle": 2350,
+      "bicycle": 2260,
+      "motorcycle": 1837
+    },
+    "issues": {
+      "missing_image": 333582
+    },
+    "matched_annotation_rows": 17967,
+    "matched_classes": {
+      "car": 12076,
+      "pickup_truck": 2136,
+      "motorized_vehicle": 1295,
+      "bus": 561,
+      "work_van": 462,
+      "articulated_truck": 461,
+      "pedestrian": 340,
+      "single_unit_truck": 303,
+      "bicycle": 130,
+      "non-motorized_vehicle": 108,
+      "motorcycle": 95
+    },
+    "duplicate_annotation_rows": 0
+  },
+  "accidents": {
+    "rows": 307,
+    "header_columns": 24,
+    "columns": [
+      "Case #",
+      "Year",
+      "Date",
+      "Country",
+      "State",
+      "Description",
+      "Deaths",
+      "Tesla driver",
+      "Tesla occupant",
+      "Other vehicle",
+      "Cyclists/ Peds",
+      "TSLA+cycl / peds",
+      "Model",
+      "Autopilot claimed",
+      "Verified Tesla Autopilot Deaths",
+      "Verified Tesla Autopilot Deaths + All Deaths Reported to NHTSA SGO",
+      "",
+      "",
+      "Source",
+      "Note",
+      "Deceased 1",
+      "Deceased 2",
+      "Deceased 3",
+      "Deceased 4"
+    ],
+    "row_widths": {
+      "24": 307
+    },
+    "blank_or_dash_counts": {
+      "9: Tesla occupant": 259,
+      "10: Other vehicle": 192,
+      "11: Cyclists/ Peds": 258,
+      "13: Model": 192,
+      "14: Autopilot claimed": 267,
+      "15: Verified Tesla Autopilot Deaths": 284,
+      "16: Verified Tesla Autopilot Deaths + All Deaths Reported to NHTSA SGO": 280,
+      "20: Note": 298,
+      "21: Deceased 1": 220,
+      "22: Deceased 2": 290,
+      "23: Deceased 3": 303,
+      "24: Deceased 4": 307,
+      "5: State": 92,
+      "8: Tesla driver": 185,
+      "12: TSLA+cycl / peds": 121,
+      "17: unnamed": 15,
+      "18: unnamed": 18,
+      "1: Case #": 13,
+      "2: Year": 13,
+      "3: Date": 13,
+      "4: Country": 13,
+      "6: Description": 12,
+      "7: Deaths": 8,
+      "19: Source": 10
+    },
+    "duplicate_case_id_rows": 0,
+    "missing_case_ids": 13,
+    "exact_duplicate_rows": 4,
+    "year_values": {
+      "2022": 95,
+      "2020": 39,
+      "2021": 58,
+      "202": 1,
+      "2019": 46,
+      "2018": 18,
+      "2017": 11,
+      "2016": 15,
+      "2015": 5,
+      "2014": 4,
+      "2013": 2,
+      "": 13
+    }
+  }
+}
