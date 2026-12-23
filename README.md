@@ -7,7 +7,7 @@ This project develops a vehicle object detector and separately analyzes the prov
 | Stage | Deliverable | Status |
 | --- | --- | --- |
 | 1 | Reproducible setup and raw data audit | Audit completed; dataset mismatches require resolution |
-| 2 | Image-label reconciliation, duplicate grouping, label visualization | Pending |
+| 2 | Image-label reconciliation, duplicate grouping, label visualization | Verified reconciliation; duplicate labels and date issues require review |
 | 3 | Reproducible group-aware train/validation/test split | Pending |
 | 4 | Baseline object detector | Pending |
 | 5 | Model tuning and validation | Pending |
@@ -43,5 +43,13 @@ The audit opens images directly from the ZIP and records source checksums, decod
 ## Stage 1 review
 
 See [the audit results](reports/stage-01-audit.json) and [verification notes](reports/stage-01-verification.md). Training requires resolution of the image-label coverage discrepancy and duplicate handling. Accident analysis requires review of non-case rows and coding of missing values.
+
+## Stage 2 reconciliation
+
+```shell
+python src/reconcile_datasets.py --data-dir "/path/to/Capstone 1" --work-dir data/stage-02 --report reports/stage-02-reconciliation.json
+```
+
+The command produces a complete ID disposition table, matched-image and annotation manifests, duplicate candidates, image overlays, and Tesla record dispositions. See [the Stage 2 verification notes](reports/stage-02-verification.md) for recorded checks and unresolved issues. Local data outputs are excluded from Git.
 
 Raw course data, generated model weights, and local IDE settings are excluded from version control. The repository captures code, reproducibility requirements, aggregate evidence, and completed stage reports for the final portfolio.
