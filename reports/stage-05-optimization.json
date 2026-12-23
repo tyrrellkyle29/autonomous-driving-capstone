@@ -1,0 +1,171 @@
+{
+  "architecture": "ssdlite320",
+  "source_checkpoint_sha256": "d96088f297bc18844b3570fb1e377f9bc6f5f84598b23fb88b35377333cc3edf",
+  "baseline_validation": {
+    "map_50_95": 0.07768319113311344,
+    "map_50": 0.15713854841231994,
+    "map_small": 0.0103502563226924,
+    "map_medium": 0.033338598314416,
+    "map_large": 0.17656138048719972,
+    "mean_recall_100": 0.15791696194242785,
+    "per_class_ap": {
+      "articulated_truck": 0.06251037213824923,
+      "bicycle": 0.0,
+      "bus": 0.23618129461944243,
+      "car": 0.1535807403307445,
+      "motorcycle": 0.0,
+      "motorized_vehicle": 0.0014838030577442622,
+      "non-motorized_vehicle": 0.07909790979097908,
+      "pedestrian": 0.0,
+      "pickup_truck": 0.28579202192545655,
+      "single_unit_truck": 0.0059357984978825745,
+      "work_van": 0.029933162103749186
+    },
+    "predictions": 84000,
+    "inference_seconds": 42.82501562500056
+  },
+  "seed": 42,
+  "device": "mps",
+  "head_lr": 0.003,
+  "backbone_lr": 0.0005,
+  "batch_size": 8,
+  "train_images": 3909,
+  "validation_images": 840,
+  "extra_train_crops_per_epoch": 1200,
+  "rare_class_threshold": 250,
+  "small_object_area_at_320_threshold": 1024,
+  "epochs": [
+    {
+      "epoch": 4,
+      "phase": "backbone_fine_tuning",
+      "images_seen": 5109,
+      "unique_images_seen": 5109,
+      "batches": 639,
+      "mean_training_loss": 4.215014399462984,
+      "loss_components": {
+        "bbox_regression": 1.2999267069694698,
+        "classification": 2.9150876884568717
+      },
+      "training_seconds": 215.13877695800056,
+      "original_images_seen": 3909,
+      "targeted_crops_seen": 1200,
+      "crop_focus_counts": {
+        "rare_class:bicycle": 116,
+        "small_object:articulated_truck": 62,
+        "rare_class:single_unit_truck": 109,
+        "small_object:single_unit_truck": 48,
+        "small_object:bicycle": 47,
+        "rare_class:non-motorized_vehicle": 110,
+        "small_object:pickup_truck": 50,
+        "small_object:pedestrian": 50,
+        "rare_class:motorcycle": 151,
+        "rare_class:pedestrian": 114,
+        "small_object:motorized_vehicle": 53,
+        "small_object:motorcycle": 52,
+        "small_object:work_van": 61,
+        "small_object:bus": 62,
+        "small_object:non-motorized_vehicle": 57,
+        "small_object:car": 58
+      },
+      "rare_classes": [
+        "bicycle",
+        "motorcycle",
+        "non-motorized_vehicle",
+        "pedestrian",
+        "single_unit_truck"
+      ],
+      "validation": {
+        "map_50_95": 0.11002921334838331,
+        "map_50": 0.21765451842773267,
+        "map_small": 0.01300272868010961,
+        "map_medium": 0.05111368185425056,
+        "map_large": 0.26596217129005983,
+        "mean_recall_100": 0.21464305197089334,
+        "per_class_ap": {
+          "articulated_truck": 0.0905203687684451,
+          "bicycle": 0.12251736046602833,
+          "bus": 0.2888566334024274,
+          "car": 0.16372607105121878,
+          "motorcycle": 0.0029702970297029703,
+          "motorized_vehicle": 0.004540068653422816,
+          "non-motorized_vehicle": 0.08547854785478547,
+          "pedestrian": 0.0,
+          "pickup_truck": 0.3817155505825888,
+          "single_unit_truck": 0.028460966277636158,
+          "work_van": 0.04153548274596069
+        },
+        "predictions": 84000,
+        "inference_seconds": 48.826057790999585
+      },
+      "checkpoint": "epoch-04.pt",
+      "checkpoint_sha256": "84dfc8097b4df9d5e7341d141022e377c34a61acc8d5a9c5cf15268918e10238"
+    },
+    {
+      "epoch": 5,
+      "phase": "backbone_fine_tuning",
+      "images_seen": 5109,
+      "unique_images_seen": 5109,
+      "batches": 639,
+      "mean_training_loss": 3.810609567466373,
+      "loss_components": {
+        "bbox_regression": 1.1440646651206965,
+        "classification": 2.6665449018790124
+      },
+      "training_seconds": 282.37326416700034,
+      "original_images_seen": 3909,
+      "targeted_crops_seen": 1200,
+      "crop_focus_counts": {
+        "rare_class:non-motorized_vehicle": 107,
+        "small_object:non-motorized_vehicle": 52,
+        "rare_class:pedestrian": 129,
+        "small_object:motorized_vehicle": 44,
+        "rare_class:single_unit_truck": 124,
+        "rare_class:bicycle": 119,
+        "small_object:work_van": 53,
+        "small_object:motorcycle": 73,
+        "small_object:car": 59,
+        "small_object:pedestrian": 48,
+        "small_object:pickup_truck": 77,
+        "rare_class:motorcycle": 121,
+        "small_object:bus": 49,
+        "small_object:single_unit_truck": 66,
+        "small_object:bicycle": 36,
+        "small_object:articulated_truck": 43
+      },
+      "rare_classes": [
+        "bicycle",
+        "motorcycle",
+        "non-motorized_vehicle",
+        "pedestrian",
+        "single_unit_truck"
+      ],
+      "validation": {
+        "map_50_95": 0.11749411069260854,
+        "map_50": 0.22763187861060402,
+        "map_small": 0.011367010109674251,
+        "map_medium": 0.06191503004127869,
+        "map_large": 0.26919609347001544,
+        "mean_recall_100": 0.23352547559320178,
+        "per_class_ap": {
+          "articulated_truck": 0.12181143921677282,
+          "bicycle": 0.0872350004010444,
+          "bus": 0.34831153365556106,
+          "car": 0.18293417485579241,
+          "motorcycle": 0.0029702970297029703,
+          "motorized_vehicle": 0.007367998312096451,
+          "non-motorized_vehicle": 0.06416720243452917,
+          "pedestrian": 0.0007061911010378146,
+          "pickup_truck": 0.3892049181062852,
+          "single_unit_truck": 0.0446884067981175,
+          "work_van": 0.04303805570775414
+        },
+        "predictions": 84000,
+        "inference_seconds": 43.34594287500022
+      },
+      "checkpoint": "epoch-05.pt",
+      "checkpoint_sha256": "76d7e62de9b0d1fcb747b1a08f8974efba46c6c93c82b15ea011eaa8b35ea741"
+    }
+  ],
+  "best_epoch": 5,
+  "best_checkpoint": "epoch-05.pt"
+}

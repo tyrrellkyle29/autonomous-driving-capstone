@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "checks": {
+    "unchanged_source: Images.zip": true,
+    "unchanged_source: labels.csv": true,
+    "unchanged_source: Tesla - Deaths.csv": true,
+    "all_source_annotation_rows_accounted_for": true,
+    "all_source_image_ids_accounted_for": true,
+    "available_images_accounted_for": true,
+    "matched_annotations_accounted_for": true,
+    "all_tesla_records_accounted_for": true,
+    "tesla_case_count_preserved": true,
+    "cleaned_images_in_split": true,
+    "cleaned_annotations_in_split": true,
+    "all_reported_leakage_checks_pass": true,
+    "frozen_train_images": true,
+    "frozen_train_annotations": true,
+    "frozen_validation_images": true,
+    "frozen_validation_annotations": true,
+    "frozen_test_images": true,
+    "frozen_test_annotations": true
+  }
+}

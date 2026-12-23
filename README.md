@@ -10,7 +10,7 @@ This project develops a vehicle object detector and separately analyzes the prov
 | 2 | Image-label reconciliation, duplicate grouping, label visualization | Verified; exact conflicts quarantined, date-derived analysis years added |
 | 3 | Reproducible group-aware train/validation/test split | Verified and frozen |
 | 4 | Baseline object detector | Four-model pilot complete; SSDLite provisionally selected, accuracy gate pending full training |
-| 5 | Model tuning and validation | Initial full-data training: three verified epochs, further accuracy optimization needed |
+| 5 | Model tuning and validation | Five verified epochs and seven inference configurations; improved validation, accuracy gate remains open |
 | 6 | Held-out evaluation and inference examples | Pending |
 | 7 | Accident record cleaning and exploratory analysis | Pending |
 | 8 | Final report, demonstration and portfolio release | Pending |
@@ -92,5 +92,14 @@ python src/train_selected_detector.py --split-dir data/stage-03 --verification r
 ```
 
 See [Stage 5 execution and verification](reports/stage-05-training-summary.md). All three checkpoints are stored locally under `models/stage-05/`; the selected checkpoint is `epoch-03.pt`. To continue the same configuration, add `--resume` and set `--epochs` to the desired cumulative epoch count. Do not use the test split during tuning.
+
+### Stage 5 targeted optimization
+
+```shell
+python src/optimize_detector.py --split-dir data/stage-03 --verification reports/stage-03-verification.json --images "/path/to/Capstone 1/Part 1/Images.zip" --initial-report reports/stage-05-training.json --initial-models models/stage-05 --weights-cache models/stage-04/weights_cache --output models/stage-05-optimized --report reports/stage-05-optimization.json --epochs 2 --extras 1200 --batch-size 8 --device mps
+python src/tune_inference.py --split-dir data/stage-03 --verification reports/stage-03-verification.json --images "/path/to/Capstone 1/Part 1/Images.zip" --initial-report reports/stage-05-training.json --initial-models models/stage-05 --optimization-report reports/stage-05-optimization.json --optimized-models models/stage-05-optimized --weights-cache models/stage-04/weights_cache --report reports/stage-05-inference-tuning.json --device mps
+```
+
+See [targeted optimization results](reports/stage-05-optimization-summary.md). The epoch-05 checkpoint and both the highest-AP and balanced inference configurations are documented. Small and rare object accuracy still needs improvement before final test evaluation.
 
 Raw course data, generated model weights, and local IDE settings are excluded from version control. The repository captures code, reproducibility requirements, aggregate evidence, and completed stage reports for the final portfolio.
