@@ -1,5 +1,7 @@
 # Autonomous Driving | AIML Capstone 1
 
+**Tyrrell Kyle** · [GitHub portfolio](https://github.com/tyrrellkyle29)
+
 > End-to-end vehicle object detection and historical Tesla fatal-accident analysis, with reproducible data validation, leakage-controlled model training, held-out evaluation, and documented limitations.
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB) ![PyTorch](https://img.shields.io/badge/PyTorch-2.9.1-EE4C2C) ![Status](https://img.shields.io/badge/Capstone-completed-168877)
@@ -52,7 +54,7 @@ The historical file covers April 2013 through January 2023, with 307 physical ro
 
 ## Reproduce the project
 
-Use the [complete step-by-step PyCharm and Python runbook](docs/REPRODUCIBILITY.md). It documents source directories, package versions, training and evaluation commands, and the original seven-epoch configuration. The project can run on CPU or an available Metal GPU.
+Use the [source-code walkthrough](docs/SOURCE_CODE_GUIDE.md) to explore all 18 Python files in capstone order, and the [complete step-by-step PyCharm and Python runbook](docs/REPRODUCIBILITY.md) for source directories, package versions, training and evaluation commands, and the original seven-epoch configuration. The project can run on CPU or an available Metal GPU.
 
 ```text
 autonomous-driving-capstone/

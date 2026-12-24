@@ -41,7 +41,7 @@ class Report:
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         self.c = canvas.Canvas(str(OUTPUT), pagesize=letter, pageCompression=1)
         self.c.setTitle('Autonomous Driving - AIML Capstone 1')
-        self.c.setAuthor('Capstone portfolio | tyrrellkyle29')
+        self.c.setAuthor('Tyrrell Kyle')
         self.page = 0
         self.y = 0
 
@@ -102,7 +102,7 @@ class Report:
         self.c.line(MARGIN, 42, W-MARGIN, 42)
         self.c.setFillColor(GRAY)
         self.c.setFont('Helvetica', 8)
-        self.c.drawString(MARGIN, 27, 'AIML CAPSTONE 1  /  Autonomous Driving  /  Final submission')
+        self.c.drawString(MARGIN, 27, 'AIML CAPSTONE 1  /  Tyrrell Kyle  /  Final submission')
         self.c.drawRightString(W-MARGIN, 27, str(self.page))
         self.c.showPage()
 
@@ -122,7 +122,7 @@ def main():
     v = frozen['validation_operating_point']
 
     report.start('Final capstone submission | Simplilearn AIML', 'Autonomous Driving',
-                 'Vehicle object detection and historical Tesla fatal-accident analysis  |  December 2026')
+                 '<b>Prepared by Tyrrell Kyle</b><br/>Vehicle object detection and historical Tesla fatal-accident analysis  |  December 2026')
     report.heading('Project objective')
     report.paragraph('Develop a CNN-based system for recognizing and localizing road objects, and separately examine the historical Tesla fatal-accident dataset for casualty, geographic, temporal, vehicle-model and Autopilot-related patterns.')
     report.table(['Part 1  |  Vehicle detection', 'Part 2  |  Accident analysis'], [
